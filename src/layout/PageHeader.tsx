@@ -29,7 +29,9 @@ function PageHeader({
       component="header"
       sx={{
         display: "flex",
-        alignItems: "flex-end",
+        // Narrow screens stack the actions under the title.
+        flexDirection: { xs: "column", md: "row" },
+        alignItems: { xs: "flex-start", md: "flex-end" },
         justifyContent: "space-between",
         gap: "18px",
         borderBottom: `1px solid ${c.divider}`,

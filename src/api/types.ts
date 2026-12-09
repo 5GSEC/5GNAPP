@@ -33,7 +33,13 @@ export interface UserEquipment {
   rrc_integrity_alg: string;
   nas_cipher_alg: string;
   nas_integrity_alg: string;
+  /** When the UE was first seen. */
   timestamp: string;
+  /**
+   * When the UE was last updated. Only present after a second MobiFlow record
+   * (sdl_apis.py writes it with a capital T on update).
+   */
+  Timestamp?: string;
   mobiflow: MobiFlowRecord[];
   event: Record<string, unknown>;
 }
@@ -100,7 +106,7 @@ export type ServiceName =
  * GET /fetchServiceStatus: service name → "name;ready;status;restarts;age",
  * or "" when the service is not running.
  */
-export type ServiceStatus = Record<ServiceName, string>;
+export type ServiceStatus = Partial<Record<ServiceName, string>>;
 
 /** POST /buildXapp, /deployXapp, /unDeployXapp (success body). */
 export interface XappActionResult {

@@ -7,7 +7,6 @@ import { BrowserRouter } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 
 import Chatbot from "./layout/Chatbot";
-import { BsIconProvider } from "./pages/dashboard/topology/BaseStation";
 import MenuNavBar from "./layout/MenuNavBar";
 import AppRoutes from "./routes";
 import { AnalysisProvider } from "./pages/issues/analysis/AnalysisProvider";
@@ -35,11 +34,9 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ColorModeProvider>
         <AnalysisProvider>
-          <BsIconProvider>
-            <BrowserRouter>
-              <AppShell />
-            </BrowserRouter>
-          </BsIconProvider>
+          <BrowserRouter>
+            <AppShell />
+          </BrowserRouter>
         </AnalysisProvider>
       </ColorModeProvider>
     </QueryClientProvider>

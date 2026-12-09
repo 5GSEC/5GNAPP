@@ -13,20 +13,6 @@ code {
 }
 
 /* App shell */
-/* Colors come from design tokens exposed as CSS variables (--app-*), which
-   ColorModeProvider sets for the current color mode. See src/theme/tokens.ts. */
-
-.App {
-  display: flex;
-  text-align: center;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 35vh;
-  width: 100%;
-  gap: 200px;
-  padding-top: 180px;
-}
-
 /* Background is theme-driven via MUI CssBaseline (palette.background.default). */
 .container {
   display: flex;

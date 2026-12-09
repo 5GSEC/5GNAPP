@@ -7,70 +7,6 @@ import { apiUrl } from "../config";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
-
-export function fetchSdlData() {
-  return fetch(apiUrl("/fetchSdlData"), {
-    method: 'GET',
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    });
-}
-
-
-export function fetchSdlEventData() {
-  return fetch(apiUrl("/fetchSdlEventData"), {
-    method: 'GET',
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    });
-}
-
-export function fetchTimeSeriesData() {
-  return fetch(apiUrl("/fetchTimeSeriesData"), {
-    method: 'GET',
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    });
-}
-
-/**
- * Orchestrates the periodic dashboard data refresh. Kept here (rather than in a
- * component) so both the dashboard and the cell info card can reuse it without
- * creating circular imports.
- */
-export async function fetchAllData(setNetwork, setEvent, setService, setTimeSeriesData) {
-  fetchServiceStatus(setService);
-  try {
-    // ensure fetch order in API calls
-    const sdlData = await fetchSdlData();
-    setNetwork(sdlData);
-
-    const sdlEventData = await fetchSdlEventData();
-    setEvent(sdlEventData);
-
-    const timeSeriesData = await fetchTimeSeriesData();
-    setTimeSeriesData(timeSeriesData);
-  } catch (error) {
-    console.error('Error fetching data:', error);
-  }
-}
-
-
 // Return a promise from deployXapp
 export function deployXapp(xappName) {
   return fetch(apiUrl("/deployXapp"), {
@@ -102,93 +38,10 @@ export function deployXapp(xappName) {
     });
 }
 
-
-export function buildXapp(xappName) {
-  // IMPORTANT: return the Promise so caller can await it
-  return fetch(apiUrl("/buildXapp"), {
-    method: "POST",
-    headers: JSON_HEADERS,
-    body: JSON.stringify({ xapp_name: xappName })
-  })
-    .then(response => {
-      if (!response.ok) {
-        // If not 2xx, read the error JSON and throw an Error
-        return response.json().then(data => {
-          throw new Error(
-            `BuildXapp HTTP ${response.status} - ${data.error}\nLogs: ${JSON.stringify(data.logs)}`
-          );
-        });
-      }
-      // If 2xx, return the response body as JSON
-      return response.json();
-    })
-    .then(data => {
-      // data may have { message, logs }
-      console.log("BuildXapp success message:", data.message);
-      console.log("BuildXapp logs:", data.logs);
-      // Return data upward so the caller (handleBuild) can use it
-      return data;
-    })
-    .catch(error => {
-      console.error("BuildXapp error:", error);
-      // Rethrow so the caller can catch it in try...catch
-      throw error;
-    });
-}
-
-
-// Return a promise from undeployXapp
-export function undeployXapp(xappName) {
-  return fetch(apiUrl("/unDeployXapp"), {
-    method: "POST",
-    headers: JSON_HEADERS,
-    body: JSON.stringify({ xapp_name: xappName })
-  })
-    .then(response => {
-      if (!response.ok) {
-        // If not 2xx, handle as error
-        return response.json().then(data => {
-          throw new Error(`HTTP ${response.status} - ${data.error}\nLogs: ${JSON.stringify(data.logs)}`);
-        });
-      }
-      return response.json();
-    })
-    .then(data => {
-      console.log("UndeployXapp response:", data);
-      // Return data to the caller
-      return data;
-    })
-    .catch(error => {
-      console.error("UndeployXapp error:", error);
-      throw error;
-    });
-}
-
-export function fetchServiceStatus(setService) {
-  fetch(apiUrl("/fetchServiceStatus"), {
-    method: 'GET',
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then(data => {
-      setService(data);
-    })
-    .catch(error => {
-      console.error('Error:', error);
-    });
-}
-
-
 /* -------------------------------------------
    NEW: MobieXpert rules.pbest helpers
 ------------------------------------------- */
 const RULES_API = apiUrl("/api/mobieexpert/rules");
-
 
 export function fetchRulesText() {
   return fetch(RULES_API).then(res => {
@@ -207,7 +60,6 @@ export function saveRulesText(newText) {
   });
 }
 
-
 export function getComplianceData() {
   return fetch(apiUrl("/getComplianceData"), {
     method: "GET",
@@ -220,7 +72,6 @@ export function getComplianceData() {
       return response.json();
     });
 }
-
 
 /**
  * Sends a chat message to the MobiLLM agent.

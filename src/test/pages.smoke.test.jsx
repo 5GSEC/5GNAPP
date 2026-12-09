@@ -14,7 +14,6 @@ vi.mock("@mui/x-data-grid", async (importOriginal) => {
 import AppRoutes from "../routes";
 import { ColorModeProvider } from "../theme/ColorModeContext";
 import { AnalysisProvider } from "../pages/issues/analysis/AnalysisProvider";
-import { BsIconProvider } from "../pages/dashboard/topology/BaseStation";
 
 // Minimal backend responses: one base station with one UE and one event.
 const BACKEND = {
@@ -86,11 +85,9 @@ function renderAt(path) {
     <QueryClientProvider client={client}>
       <ColorModeProvider>
         <AnalysisProvider>
-          <BsIconProvider>
-            <MemoryRouter initialEntries={[path]}>
-              <AppRoutes />
-            </MemoryRouter>
-          </BsIconProvider>
+          <MemoryRouter initialEntries={[path]}>
+            <AppRoutes />
+          </MemoryRouter>
         </AnalysisProvider>
       </ColorModeProvider>
     </QueryClientProvider>,
