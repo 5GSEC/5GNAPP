@@ -304,10 +304,12 @@ def llm_list_models():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+COMPLIANCE_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'compliance.csv')
+
 @app.route('/getComplianceData', methods=['GET'])
 def get_compliance_data():
     # read the compliance.csv file and return the data
-    with open('../src/db/compliance.csv', 'r') as file:
+    with open(COMPLIANCE_CSV, 'r') as file:
         reader = csv.reader(file)
         data = list(reader)
     return jsonify({"data": data}), 200
