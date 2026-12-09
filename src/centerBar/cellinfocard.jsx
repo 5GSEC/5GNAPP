@@ -20,11 +20,11 @@ import { fetchAllData } from '../backend/fetchUserData';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import TrendingFlatIcon from '@mui/icons-material/TrendingFlat';
+import * as recipes from "../theme/recipes";
 
 function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setService, setTimeSeriesData, timeSeriesData }) {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const [timeSeries, setTimeSeries] = useState({
     activeCells: [],
     totalUEs: [],
@@ -51,16 +51,13 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
     width: "100%",
     height: "100%",
     marginBottom: 0,
-    backgroundColor: c.bgPanel,
-    color: isDarkMode ? "#e8f1ff" : "inherit",
-    border: isDarkMode ? `1px solid ${c.border}` : "1px solid transparent",
-    boxShadow: isDarkMode ? c.panelShadow : undefined,
+    ...recipes.panelSx(theme),
   };
 
-  const titleColor = isDarkMode ? c.textTitle : "inherit";
+  const titleColor = c.textTitle;
   const iconColor = c.accent;
-  const bodyTextColor = isDarkMode ? c.textPrimary : "inherit";
-  const mutedTextColor = isDarkMode ? c.textMuted : "text.secondary";
+  const bodyTextColor = c.textPrimary;
+  const mutedTextColor = c.textMuted;
   const metricCardSx = {
     minHeight: 180,
     width: "100%",
@@ -68,8 +65,8 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
     flexDirection: "column",
     justifyContent: "space-between",
     flex: 1,
-    backgroundColor: isDarkMode ? c.bgSurface : "#ffffff",
-    borderColor: isDarkMode ? c.border : "rgba(0, 0, 0, 0.12)",
+    backgroundColor: c.bgTable,
+    borderColor: c.border,
     color: bodyTextColor,
   };
   const trendCardSx = {
@@ -80,11 +77,9 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    background: isDarkMode
-      ? "linear-gradient(180deg, rgba(18, 44, 78, 0.96), rgba(10, 27, 49, 0.96))"
-      : "#f8fafd",
-    border: isDarkMode ? "1px solid rgba(143, 190, 245, 0.22)" : "1px solid transparent",
-    boxShadow: isDarkMode ? "inset 0 1px 0 rgba(255, 255, 255, 0.04)" : 0,
+    background: c.bgMetricChip,
+    border: c.panelBorder,
+    boxShadow: c.shadowInset,
     minHeight: 30,
     minWidth: 0,
   };
@@ -92,7 +87,7 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
   const iconMap = {
     "Active Cells": <CellTowerIcon fontSize="small" sx={{ mr: 1, color: iconColor }} />,
     "Active UEs": <SmartphoneIcon fontSize="small" sx={{ mr: 1, color: iconColor }} />,
-    "Critical Events": <WarningAmberIcon fontSize="small" sx={{ mr: 1, color: isDarkMode ? "#ff8f8f" : "red" }} />,
+    "Critical Events": <WarningAmberIcon fontSize="small" sx={{ mr: 1, color: c.chartCritical }} />,
     "Total Events": <AssessmentIcon fontSize="small" sx={{ mr: 1, color: iconColor }} />,
   };
 
@@ -128,20 +123,9 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
           <Button
             variant="outlined"
             size="small"
-            startIcon={<RefreshIcon sx={{ color: isDarkMode ? "#d8eaff" : "#11182E" }} />}
+            startIcon={<RefreshIcon />}
             onClick={() => fetchAllData(setNetwork, setEvent, setService, setTimeSeriesData)}
-            sx={{
-              borderColor: isDarkMode ? "rgba(143, 190, 245, 0.58)" : '#11182E',
-              color: isDarkMode ? "#d8eaff" : '#11182E',
-              backgroundColor: isDarkMode ? "rgba(20, 48, 84, 0.72)" : "transparent",
-              fontWeight: 'bold',
-              '&:hover': {
-                backgroundColor: isDarkMode ? "rgba(35, 79, 138, 0.72)" : '#f3f6fa',
-                borderColor: isDarkMode ? "#9dccff" : '#2d3c6b',
-                color: isDarkMode ? "#ffffff" : '#2d3c6b',
-                '& .MuiSvgIcon-root': { color: isDarkMode ? "#ffffff" : '#2d3c6b' },
-              },
-            }}
+            sx={{ ...recipes.outlinedButtonSx(theme), fontWeight: 'bold' }}
           >
             Refresh
           </Button>
@@ -226,14 +210,14 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
             }
 
             // trend color
-            let trendColor = '#888'; // green
+            let trendColor = c.chartNeutral;
             const isEvent = key === "criticalEvents" || key === "totalEvents";
             if (trend === "up" && isEvent) {
-              trendColor = '#B2281D'; // '#d32f2f'; // improved red (Material UI red[700])
+              trendColor = c.chartCritical;
             } else if ((trend === "down" || trend === "neutral") && isEvent) {
-              trendColor = '#6FBA5F'; // '#388e3c'; // improved green (Material UI green[700])
+              trendColor = c.chartOk;
             } else {
-              trendColor = '#919BB0'; // '#888'; // neutral
+              trendColor = c.chartNeutral;
             }
 
             return (
@@ -281,10 +265,10 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
                       sx={{
                         // Set area fill to a lighter, semi-transparent version of trendColor
                         "& .MuiAreaElement-root": {
-                          fill: trendColor ? `${trendColor}22` : "rgba(0,0,0,0.10)", // 13% opacity if hex, fallback to light gray
+                          fill: `${trendColor}22`, // trendColor is a hex token; "22" adds ~13% opacity
                         },
                         "& .MuiChartsAxis-root text": {
-                          fill: isDarkMode ? "#9bb0c9" : undefined,
+                          fill: c.chartAxis,
                         },
                         // "& .MuiChartsAxisHighlight-root": {
                         //   strokeDasharray: 0,
@@ -336,14 +320,14 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
                         const displayPercent = Math.abs(percent).toFixed(0);
 
                         // Choose color and icon
-                        let color = isDarkMode ? '#9bb0c9' : '#919BB0';
+                        let color = c.chartNeutral;
                         let icon = null;
 
                         // Apply special trend color only for "Critical Events" or "Total Events"
                         const isEvent = key === "criticalEvents" || key === "totalEvents";
                         if (isEvent) {
                           if (trend === "up") {
-                            color = isDarkMode ? '#ff6f87' : '#B2281D';
+                            color = c.chartCritical;
                             icon = (
                               <TrendingUpIcon
                                 sx={{
@@ -355,7 +339,7 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
                               />
                             );
                           } else if (trend === "down") {
-                            color = isDarkMode ? '#35d48b' : '#6FBA5F';
+                            color = c.chartOk;
                             icon = (
                               <TrendingDownIcon
                                 sx={{
@@ -367,7 +351,7 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
                               />
                             );
                           } else {
-                            color = isDarkMode ? '#9bb0c9' : "#888";
+                            color = c.chartNeutral;
                             icon = (
                               <TrendingFlatIcon
                                 sx={{
@@ -381,7 +365,7 @@ function ActiveCellInfo({ network, events, bsId, setNetwork, setEvent, setServic
                           }
                         } else {
                           // For all other items, always use #888 and neutral icon
-                          color = isDarkMode ? '#9bb0c9' : "#888";
+                          color = c.chartNeutral;
                           icon = (
                             trend === "up" ? (
                               <TrendingUpIcon

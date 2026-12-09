@@ -4,11 +4,11 @@ import { DataGrid } from "@mui/x-data-grid";
 import { getComplianceData } from "../backend/fetchUserData";
 import CheckIcon from '@mui/icons-material/Check';
 import PageHeader from "../components/PageHeader";
+import * as recipes from "../theme/recipes";
 
 function CompliancePage() {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const [rows, setRows] = useState([]);
   const [columns, setColumns] = useState([]);
 
@@ -104,7 +104,7 @@ function CompliancePage() {
           />
         </Grid>
         <Grid item size={12}>
-          <Card sx={{ backgroundColor: c.bgPanel, border: isDarkMode ? `1px solid ${c.border}` : "1px solid transparent", boxShadow: isDarkMode ? c.panelShadow : undefined }}>
+          <Card sx={recipes.panelSx(theme)}>
             <CardContent>
               <div
                 style={{
@@ -113,7 +113,7 @@ function CompliancePage() {
                   background: c.bgSurface,
                   borderRadius: 8,
                   border: `1px solid ${c.border}`,
-                  boxShadow: isDarkMode ? "0 2px 10px rgba(0,0,0,0.26)" : "0 2px 8px rgba(35,48,90,0.04)",
+                  boxShadow: c.shadowRaised,
                 }}
               >
                 <DataGrid
@@ -141,7 +141,7 @@ function CompliancePage() {
                     },
                     '& .MuiDataGrid-columnHeaders': {
                       background: c.headerGradient,
-                      color: '#fff',
+                      color: c.textOnPrimary,
                       fontWeight: 'bold',
                       fontSize: 16,
                       borderTopLeftRadius: 8,

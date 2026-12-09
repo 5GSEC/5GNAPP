@@ -125,7 +125,7 @@ return (
             {loadError}
           </Typography>
           {errorHint && (
-            <Typography variant="body2" sx={{ color: "#ffd27d", mt: -1 }}>
+            <Typography variant="body2" sx={{ color: c.textWarning, mt: -1 }}>
               {errorHint}
             </Typography>
           )}
@@ -169,9 +169,9 @@ return (
               fontSize: 14,
               padding: 20,
               borderRadius: 6,
-              border: "1px solid #888",
-              background: "#151a1e",
-              color: "#e7e7e7",
+              border: `1px solid ${c.editorBorder}`,
+              background: c.editorBg,
+              color: c.editorText,
               boxSizing: "border-box",
               resize: "both"
             }}
@@ -183,7 +183,7 @@ return (
               sx={{
                 fontSize: "0.75rem",
                 backgroundColor: c.primaryMain,
-                color: "#fff",
+                color: c.textOnPrimary,
                 '&:hover': {
                   backgroundColor: c.primaryHover,
                 },
@@ -201,7 +201,7 @@ return (
               sx={{
                 fontSize: "0.75rem",
                 backgroundColor: c.successBtn,
-                color: "#fff",
+                color: c.textOnPrimary,
                 '&:hover': {
                   backgroundColor: c.successBtnHover,
                 },

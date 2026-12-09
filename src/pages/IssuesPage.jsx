@@ -4,7 +4,7 @@ import {
   Typography, Grid, Card, CardContent, FormControl, InputAdornment, OutlinedInput, Button,
   Dialog, DialogTitle, DialogContent, DialogActions, TextField
 } from "@mui/material";
-import { Paper, Slide, IconButton, Box, useTheme } from "@mui/material";
+import { Paper, Slide, IconButton, Box, CircularProgress, useTheme } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { Warning, Error, Info, SearchRounded as SearchRoundedIcon } from "@mui/icons-material";
 import { fetchSdlEventData, sendLLMResumeCommand, fetchSecurityAnalysis } from "../backend/fetchUserData";
@@ -18,6 +18,7 @@ import DiffViewer from 'react-diff-viewer-continued';
 import { GenAIContext } from "../contexts/GenAIContext";
 import { parseTimestamp } from "../utils/time";
 import PageHeader from "../components/PageHeader";
+import * as recipes from "../theme/recipes";
 
 // Function to build prompt template for genAI threat analysis
 // const buildGenAIPrompt = (row) => `
@@ -62,7 +63,6 @@ async function fetchEvents(setEvent) {
 function IssuesPage() {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const [searchQuery, setSearchQuery] = useState("");
   const [bevent, setEvent] = useState({});
   const [insightOpen, setInsightOpen] = useState(false);
@@ -233,17 +233,17 @@ function IssuesPage() {
           variant="contained"
           size="small"
           sx={{
-            backgroundColor: isDarkMode ? '#234f8a' : '#23305a',
-            color: '#fff',
-            borderColor: isDarkMode ? 'rgba(143, 190, 245, 0.3)' : '#11182E',
+            backgroundColor: c.primaryMain,
+            color: c.textOnPrimary,
+            borderColor: c.borderStrong,
             '&:hover': {
-              backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
-              borderColor: isDarkMode ? '#8fbfff' : '#11182E',
+              backgroundColor: c.primaryHover,
+              borderColor: c.accentStrong,
             },
           }}
           onClick={() => handleInsightClick(params.row)}
         >
-          <AutoAwesomeIcon sx={{ fontSize: 20, color: 'white', marginRight: 1 }} />
+          <AutoAwesomeIcon sx={{ fontSize: 20, color: c.textOnPrimary, marginRight: 1 }} />
           MobiLLM Insight
         </Button>
       ),
@@ -257,13 +257,7 @@ function IssuesPage() {
           <PageHeader title="Issues" subtitle="Security Threats and Anomalies Detected" />
         </Grid>
         <Grid size={12}>
-          <Card
-            sx={{
-              backgroundColor: panelBg,
-              border: isDarkMode ? `1px solid ${borderColor}` : "1px solid transparent",
-              boxShadow: isDarkMode ? "0 10px 24px rgba(0, 0, 0, 0.34)" : undefined,
-            }}
-          >
+          <Card sx={{ ...recipes.panelSx(theme), backgroundColor: panelBg }}>
             <CardContent>
               <FormControl
                 sx={{
@@ -277,10 +271,10 @@ function IssuesPage() {
                       borderColor,
                     },
                     '&:hover fieldset': {
-                      borderColor: isDarkMode ? '#8fbfff' : '#2d3c6b',
+                      borderColor: c.inputBorderHover,
                     },
                     '&.Mui-focused fieldset': {
-                      borderColor: isDarkMode ? '#8fbfff' : '#11182E',
+                      borderColor: c.accentStrong,
                       borderWidth: 2,
                     },
                   },
@@ -302,7 +296,7 @@ function IssuesPage() {
                     '& input': { color: gridTextColor },
                   }}
                   startAdornment={
-                    <InputAdornment position="start" sx={{ color: isDarkMode ? "#8fbfff" : "#23305a" }}>
+                    <InputAdornment position="start" sx={{ color: c.accent }}>
                       <SearchRoundedIcon fontSize="small" />
                     </InputAdornment>
                   }
@@ -321,7 +315,7 @@ function IssuesPage() {
                   background: tableBg,
                   borderRadius: 8,
                   border: `1px solid ${borderColor}`,
-                  boxShadow: isDarkMode ? "0 2px 10px rgba(0,0,0,0.26)" : "0 2px 8px rgba(35,48,90,0.04)",
+                  boxShadow: c.shadowRaised,
                 }}
               >
                 <DataGrid
@@ -351,7 +345,7 @@ function IssuesPage() {
                     },
                     '& .MuiDataGrid-columnHeaders': {
                       background: headerBg,
-                      color: '#fff',
+                      color: c.textOnPrimary,
                       fontWeight: 'bold',
                       fontSize: 16,
                       borderTopLeftRadius: 8,
@@ -362,7 +356,7 @@ function IssuesPage() {
                       outline: 'none',
                     },
                     '& .MuiDataGrid-columnSeparator': {
-                      color: isDarkMode ? 'rgba(143, 190, 245, 0.28)' : 'rgba(224, 228, 239, 0.8)',
+                      color: c.gridColumnSeparator,
                     },
                     '& .MuiDataGrid-row': {
                       bgcolor: rowBg,
@@ -370,11 +364,11 @@ function IssuesPage() {
                       '&.even': { bgcolor: rowAltBg },
                       '&:hover': { bgcolor: rowHoverBg },
                       '&.inactive': {
-                        opacity: isDarkMode ? 0.45 : 0.4,
-                        bgcolor: `${isDarkMode ? '#071528' : '#f5f5f5'} !important`,
-                        '&:hover': { bgcolor: `${isDarkMode ? 'rgba(71, 137, 213, 0.10)' : '#e8e8e8'} !important` },
-                        '&.even': { bgcolor: `${isDarkMode ? '#08182d' : '#f0f0f0'} !important` },
-                        '&.odd': { bgcolor: `${isDarkMode ? '#071528' : '#f5f5f5'} !important` },
+                        opacity: 0.45,
+                        bgcolor: `${c.rowInactiveBg} !important`,
+                        '&:hover': { bgcolor: `${c.rowInactiveHover} !important` },
+                        '&.even': { bgcolor: `${c.rowInactiveAltBg} !important` },
+                        '&.odd': { bgcolor: `${c.rowInactiveBg} !important` },
                       },
                     },
                     '& .MuiDataGrid-cell': {
@@ -382,7 +376,7 @@ function IssuesPage() {
                       color: gridTextColor,
                     },
                     '& .MuiCheckbox-root': {
-                      color: `${isDarkMode ? '#8fbfff' : '#11182E'} !important`,
+                      color: `${c.accentStrong} !important`,
                     },
                     '& .MuiDataGrid-footerContainer': {
                       background: tableBg,
@@ -393,10 +387,10 @@ function IssuesPage() {
                       color: gridTextColor,
                     },
                     '& .MuiTablePagination-selectIcon, & .MuiDataGrid-sortIcon, & .MuiDataGrid-menuIconButton': {
-                      color: isDarkMode ? '#b8cce4' : '#536274',
+                      color: c.textSecondary,
                     },
                     '& .MuiIconButton-root.Mui-disabled': {
-                      color: isDarkMode ? 'rgba(184, 204, 228, 0.32)' : undefined,
+                      color: c.textPlaceholder,
                     },
                     '& .MuiDataGrid-overlay': {
                       backgroundColor: tableBg,
@@ -424,10 +418,8 @@ function IssuesPage() {
           display: "flex",
           flexDirection: "column",
           borderRadius: 4,
-          boxShadow: isDarkMode ? "0 18px 48px rgba(0, 0, 0, 0.46)" : 6,
-          background: isDarkMode ? "rgba(7, 21, 40, 0.96)" : "rgba(255,255,255,0.95)",
+          ...recipes.overlaySx(theme),
           backdropFilter: "blur(8px)",
-          border: `1px solid ${isDarkMode ? "rgba(143, 190, 245, 0.24)" : "rgba(200,200,200,0.3)"}`,
           resize: "both",           // <-- add this
           overflow: "auto",         // <-- and this
         }}
@@ -444,11 +436,11 @@ function IssuesPage() {
               borderBottom: `1px solid ${borderColor}`,
           }}
         >
-          <SmartToyIcon sx={{ fontSize: 28, color: 'white' }} />
-          <Typography variant="subtitle1" fontWeight="bold" sx={{ color: "white" }}>
+          <SmartToyIcon sx={{ fontSize: 28, color: c.textOnPrimary }} />
+          <Typography variant="subtitle1" fontWeight="bold" sx={{ color: c.textOnPrimary }}>
             MobiLLM Insight
           </Typography>
-          <IconButton size="small" onClick={() => setInsightOpen(false)} sx={{ color: "white", '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)' } }}>
+          <IconButton size="small" onClick={() => setInsightOpen(false)} sx={{ color: c.textOnPrimary, '&:hover': { backgroundColor: c.hoverOnPrimary } }}>
             <CloseIcon />
           </IconButton>
         </Box>
@@ -457,7 +449,7 @@ function IssuesPage() {
             flex: 1,
             p: 2,
             overflowY: "auto",
-            backgroundColor: isDarkMode ? "rgba(0, 10, 25, 0.28)" : "transparent",
+            backgroundColor: c.bgSunken,
             color: gridTextColor,
           }}
         >
@@ -480,9 +472,9 @@ function IssuesPage() {
                   '& h1, & h2, & h3': { color: titleColor },
                   '& ul, & ol': { paddingLeft: 3 },
                   '& code': {
-                    backgroundColor: isDarkMode ? 'rgba(143, 190, 245, 0.12)' : 'rgba(17, 24, 46, 0.06)',
+                    backgroundColor: c.bgCodeInline,
                     borderRadius: '4px',
-                    color: isDarkMode ? '#d8eaff' : '#182235',
+                    color: c.textStrong,
                     padding: '1px 4px',
                   },
                 }}
@@ -502,14 +494,14 @@ function IssuesPage() {
                 <Button
                   sx={{
                     ml: 2,
-                    backgroundColor: isDarkMode ? '#234f8a' : '#11182E',
-                    color: '#fff',
+                    backgroundColor: c.primaryMain,
+                    color: c.textOnPrimary,
                     minWidth: 0,
                     px: 2,
                     borderRadius: 2,
                     boxShadow: 1,
                     '&:hover': {
-                      backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
+                      backgroundColor: c.primaryHover,
                     },
                   }}
                   variant="contained"
@@ -527,7 +519,7 @@ function IssuesPage() {
               </>
             )}
         </Box>
-        <Box sx={{ p: 1, borderTop: `1px solid ${borderColor}`, textAlign: "right", backgroundColor: isDarkMode ? "#071528" : "#f8fafd" }}>
+        <Box sx={{ p: 1, borderTop: `1px solid ${borderColor}`, textAlign: "right", backgroundColor: c.bgSubtle }}>
           <Button
             onClick={() => {
               // Clear GenAI state for this row/thread
@@ -547,18 +539,12 @@ function IssuesPage() {
               }
             }}
             sx={{
-              backgroundColor: isDarkMode ? "rgba(20, 48, 84, 0.72)" : '#fff',
-              color: isDarkMode ? "#d8eaff" : '#11182E',
+              ...recipes.outlinedButtonSx(theme),
               minWidth: 0,
               px: 2,
               borderRadius: 2,
-              boxShadow: isDarkMode ? "none" : 1,
-              border: `1px solid ${isDarkMode ? "rgba(143, 190, 245, 0.58)" : "#11182E"}`,
+              boxShadow: c.shadowControl,
               mr: 1,
-              '&:hover': {
-                backgroundColor: isDarkMode ? "rgba(35, 79, 138, 0.72)" : '#e0e4ef',
-                color: isDarkMode ? "#ffffff" : '#11182E',
-              },
             }}
             variant="outlined"
           >
@@ -567,14 +553,14 @@ function IssuesPage() {
           <Button 
             onClick={() => setInsightOpen(false)} 
             sx={{
-              backgroundColor: isDarkMode ? '#234f8a' : '#11182E',
-              color: '#fff',
+              backgroundColor: c.primaryMain,
+              color: c.textOnPrimary,
               minWidth: 0,
               px: 2,
               borderRadius: 2,
               boxShadow: 1,
               '&:hover': {
-                backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
+                backgroundColor: c.primaryHover,
               },
             }}
             variant="outlined">
@@ -595,10 +581,8 @@ function IssuesPage() {
           maxWidth: '75vw',
           zIndex: 2000,
           borderRadius: 4,
-          boxShadow: isDarkMode ? "0 18px 48px rgba(0, 0, 0, 0.46)" : 6,
-          background: isDarkMode ? "rgba(7, 21, 40, 0.96)" : "rgba(255,255,255,0.95)",
+          ...recipes.overlaySx(theme),
           backdropFilter: "blur(8px)",
-          border: `1px solid ${isDarkMode ? "rgba(143, 190, 245, 0.24)" : "rgba(200,200,200,0.3)"}`,
         }
       }}
     >
@@ -612,7 +596,7 @@ function IssuesPage() {
           fontWeight: 750,
         }}
       >
-        <AutoAwesomeIcon sx={{ color: isDarkMode ? "#8fbfff" : "#11182E", fontSize: 32, mr: 1 }} />
+        <AutoAwesomeIcon sx={{ color: c.accentStrong, fontSize: 32, mr: 1 }} />
         RAN Configuration Update Review
       </DialogTitle>
       {/* Show prompt only if not loading and no response yet */}
@@ -621,15 +605,12 @@ function IssuesPage() {
           {genaiInterruptPrompt[rowIdToThreadId[insightRow.id]] || "Please review and edit the proposed RAN configuration below. Approve to apply, or deny to reject the changes."}
         </Typography>
       )}
-      <DialogContent sx={{ backgroundColor: isDarkMode ? "rgba(0, 10, 25, 0.22)" : "transparent", color: gridTextColor }}>
+      <DialogContent sx={{ backgroundColor: c.bgSunken, color: gridTextColor }}>
         {/* Loading spinner */}
         {actionLoading && (
           <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: 120 }}>
             <Typography sx={{ color: mutedTextColor, mr: 2 }}>Executing actions...You may exit this dialog now and check the results later.</Typography>
-            <span className="MuiCircularProgress-root MuiCircularProgress-indeterminate" style={{ width: 32, height: 32, display: "inline-block", borderWidth: 3, borderStyle: "solid", borderRadius: "50%", borderColor: `${isDarkMode ? "#8fbfff" : "#11182E"} transparent ${isDarkMode ? "#8fbfff" : "#11182E"} transparent`, animation: "mui-spin 1s linear infinite" }} />
-            <style>
-              {`@keyframes mui-spin { 100% { transform: rotate(360deg); } }`}
-            </style>
+            <CircularProgress size={32} sx={{ color: c.accentStrong }} />
           </Box>
         )}
         {/* Show response output if available */}
@@ -658,14 +639,14 @@ function IssuesPage() {
             <Button
               variant="outlined"
               sx={{
-                backgroundColor: isDarkMode ? '#234f8a' : '#11182E',
-                color: '#fff',
+                backgroundColor: c.primaryMain,
+                color: c.textOnPrimary,
                 minWidth: 0,
                 px: 2,
                 borderRadius: 2,
                 boxShadow: 1,
                 '&:hover': {
-                  backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
+                  backgroundColor: c.primaryHover,
                 },
               }}
               onClick={() => setShowDiffView(prev => !prev)}
@@ -676,16 +657,16 @@ function IssuesPage() {
               <Box sx={{
                 border: `1px solid ${borderColor}`,
                 borderRadius: 2,
-                background: isDarkMode ? '#08182d' : '#f8fafd',
+                background: c.bgInset,
                 p: 2,
                 mb: 2,
-                boxShadow: isDarkMode ? "0 4px 14px rgba(0, 0, 0, 0.26)" : 1,
+                boxShadow: c.shadowBubble,
               }}>
                 <Box sx={{ display: 'flex', gap: 2, mb: 1 }}>
-                  <Typography variant="subtitle2" sx={{ color: isDarkMode ? "#8fbfff" : '#23305a', flex: 1, fontWeight: 600 }}>
+                  <Typography variant="subtitle2" sx={{ color: c.accent, flex: 1, fontWeight: 600 }}>
                     Original Config
                   </Typography>
-                  <Typography variant="subtitle2" sx={{ color: isDarkMode ? "#8fbfff" : '#23305a', flex: 1, fontWeight: 600 }}>
+                  <Typography variant="subtitle2" sx={{ color: c.accent, flex: 1, fontWeight: 600 }}>
                     Updated Config
                   </Typography>
                 </Box>
@@ -698,71 +679,7 @@ function IssuesPage() {
                     : (genaiUpdatedConfig[rowIdToThreadId[insightRow.id]] || "")}
                   splitView={true}
                   showDiffOnly={false}
-                  styles={{
-                    variables: {
-                      light: {
-                        diffViewerBackground: isDarkMode ? '#08182d' : '#f8fafd',
-                        diffViewerColor: isDarkMode ? '#dbe8f7' : '#11182E',
-                        addedBackground: isDarkMode ? 'rgba(53, 212, 139, 0.42)' : '#e6ffed',
-                        addedColor: isDarkMode ? '#dbe8f7' : '#11182E',
-                        addedGutterColor: isDarkMode ? '#5f748a' : '#212529',
-                        removedBackground: isDarkMode ? 'rgba(255, 111, 135, 0.44)' : '#ffeef0',
-                        removedColor: isDarkMode ? '#dbe8f7' : '#11182E',
-                        removedGutterColor: isDarkMode ? '#5f748a' : '#212529',
-                        wordAddedBackground: isDarkMode ? 'rgba(52, 196, 129, 0.68)' : '#acf2bd',
-                        wordRemovedBackground: isDarkMode ? 'rgba(255, 111, 135, 0.72)' : '#fdb8c0',
-                        gutterBackground: isDarkMode ? '#071528' : '#f8fafd',
-                        gutterColor: isDarkMode ? '#9bb0c9' : '#536274',
-                        codeFoldGutterBackground: isDarkMode ? '#071528' : '#f8fafd',
-                        codeFoldBackground: isDarkMode ? '#0d2038' : '#f8fafd',
-                        emptyLineBackground: isDarkMode ? '#08182d' : '#f8fafd',
-                      },
-                    },
-                    diffContainer: {
-                      tableLayout: 'fixed',
-                      width: '100%',
-                    },
-                    splitView: {
-                      width: '100%',
-                    },
-                    line: {
-                      width: '100%',
-                    },
-                    contentText: {
-                      color: gridTextColor,
-                      overflowWrap: 'anywhere',
-                      whiteSpace: 'pre-wrap',
-                      wordBreak: 'break-word',
-                    },
-                    content: {
-                      backgroundColor: isDarkMode ? '#08182d' : '#f8fafd',
-                      maxWidth: 0,
-                      overflow: 'hidden',
-                      width: 'calc(50% - 24px)',
-                    },
-                    lineNumber: {
-                      minWidth: '24px',
-                      width: '24px',
-                      padding: '0 4px',
-                      fontSize: 12,
-                      color: mutedTextColor,
-                    },
-                    gutter: {
-                      minWidth: '24px',
-                      width: '24px',
-                      padding: '0 4px',
-                      backgroundColor: isDarkMode ? '#071528' : undefined,
-                    },
-                    emptyGutter: {
-                      backgroundColor: isDarkMode ? '#071528' : '#f8fafd',
-                    },
-                    emptyLine: {
-                      backgroundColor: isDarkMode ? '#08182d' : '#f8fafd',
-                    },
-                    marker: {
-                      backgroundColor: isDarkMode ? '#08182d' : undefined,
-                    },
-                  }}
+                  styles={recipes.diffViewerStyles(theme)}
                 />
               </Box>
             ) : (
@@ -782,7 +699,7 @@ function IssuesPage() {
                     color: mutedTextColor,
                   },
                   '& .MuiInputLabel-root.Mui-focused': {
-                    color: isDarkMode ? '#8fbfff' : '#11182E',
+                    color: c.accentStrong,
                   },
                   '& .MuiOutlinedInput-root': {
                     backgroundColor: inputBg,
@@ -791,10 +708,10 @@ function IssuesPage() {
                       borderColor,
                     },
                     '&:hover fieldset': {
-                      borderColor: isDarkMode ? '#8fbfff' : '#2d3c6b',
+                      borderColor: c.inputBorderHover,
                     },
                     '&.Mui-focused fieldset': {
-                      borderColor: isDarkMode ? '#8fbfff' : '#11182E',
+                      borderColor: c.accentStrong,
                     },
                   },
                 }}
@@ -808,19 +725,19 @@ function IssuesPage() {
       </DialogContent>
       {/* Hide actions if loading or response is shown */}
       {!actionLoading && insightRow && !genaiActionResponse[rowIdToThreadId[insightRow.id]] && (
-        <DialogActions sx={{ backgroundColor: isDarkMode ? "#071528" : "#f8fafd", borderTop: `1px solid ${borderColor}`, px: 3, py: 2 }}>
+        <DialogActions sx={{ backgroundColor: c.bgSubtle, borderTop: `1px solid ${borderColor}`, px: 3, py: 2 }}>
           <Button
             color="error"
             variant="contained"
             sx={{
-              backgroundColor: isDarkMode ? '#8c2f3d' : '#641B25',
-              color: '#fff',
+              backgroundColor: c.dangerBtn,
+              color: c.textOnPrimary,
               minWidth: 0,
               px: 2,
               borderRadius: 2,
               boxShadow: 1,
               '&:hover': {
-                backgroundColor: isDarkMode ? '#a83a4a' : '#56161F',
+                backgroundColor: c.dangerBtnHover,
               },
             }}
             onClick={async () => {
@@ -845,14 +762,14 @@ function IssuesPage() {
             color="primary"
             variant="contained"
             sx={{
-              backgroundColor: isDarkMode ? '#234f8a' : '#11182E',
-              color: '#fff',
+              backgroundColor: c.primaryMain,
+              color: c.textOnPrimary,
               minWidth: 0,
               px: 2,
               borderRadius: 2,
               boxShadow: 1,
               '&:hover': {
-                backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
+                backgroundColor: c.primaryHover,
               },
             }}
             onClick={async () => {
@@ -889,14 +806,14 @@ function IssuesPage() {
             color="primary"
             variant="contained"
             sx={{
-              backgroundColor: isDarkMode ? '#1d6b5d' : '#11182E',
-              color: '#fff',
+              backgroundColor: c.confirmBtn,
+              color: c.textOnPrimary,
               minWidth: 0,
               px: 2,
               borderRadius: 2,
               boxShadow: 1,
               '&:hover': {
-                backgroundColor: isDarkMode ? '#248270' : '#2d3c6b',
+                backgroundColor: c.confirmBtnHover,
               },
             }}
             onClick={async () => {

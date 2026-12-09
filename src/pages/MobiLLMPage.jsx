@@ -141,7 +141,7 @@ export default function MobiLLMPage() {
           py: 1,
           mt: 1,
           backgroundColor: c.primaryMain,
-          color: '#fff',
+          color: c.textOnPrimary,
           '&:hover': {
             backgroundColor: c.primaryHover,
           },

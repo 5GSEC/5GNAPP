@@ -7,25 +7,27 @@ import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
 import TroubleshootIcon from "@mui/icons-material/Troubleshoot";
 import InsightsIcon from "@mui/icons-material/Insights";
+import * as recipes from "../theme/recipes";
 
 // StatusIndicator component for visual indicators
-const StatusIndicator = ({ status, isDarkMode }) => {
+const StatusIndicator = ({ status }) => {
+  const c = useTheme().custom;
   let color;
   switch (true) {
     case status.startsWith("Running"):
-      color = isDarkMode ? "#35d48b" : "#8BA84B";
+      color = c.statusRunning;
       break;
     case status.startsWith("ContainerCreating"):
-      color = isDarkMode ? "#f4d35e" : "#ECD05F";
+      color = c.statusPending;
       break;
     case status.startsWith("Terminating"):
-      color = isDarkMode ? "#f4d35e" : "#ECD05F";
+      color = c.statusPending;
       break;
     case status.startsWith("Inactive"):
-      color = isDarkMode ? "#ff6f87" : "#641B25";
+      color = c.statusError;
       break;
     default:
-      color = isDarkMode ? "#9bb0c9" : "gray";
+      color = c.statusInactive;
   }
 
   return (
@@ -45,77 +47,73 @@ const StatusIndicator = ({ status, isDarkMode }) => {
 function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const panelSx = {
     padding: 0,
     margin: "0px auto",
     width: "100%",
-    backgroundColor: c.bgPanel,
-    color: isDarkMode ? "#e8f1ff" : "inherit",
-    border: isDarkMode ? `1px solid ${c.border}` : "1px solid transparent",
-    boxShadow: isDarkMode ? c.panelShadow : undefined,
+    ...recipes.panelSx(theme),
   };
 
-  const titleColor = isDarkMode ? c.textTitle : "inherit";
+  const titleColor = c.textTitle;
   const iconColor = c.accent;
-  const serviceIconColor = isDarkMode ? "#9db8d8" : "black";
-  const gridTextColor = isDarkMode ? c.textPrimary : "#1d2633";
+  const serviceIconColor = c.iconDefault;
+  const gridTextColor = c.textPrimary;
   const gridMutedColor = c.textMuted;
 
   const gridSx = {
-    borderColor: isDarkMode ? "rgba(123, 161, 207, 0.26)" : "rgba(224, 224, 224, 1)",
+    borderColor: c.gridBorder,
     color: gridTextColor,
-    backgroundColor: isDarkMode ? c.bgSurface : "#ffffff",
+    backgroundColor: c.bgTable,
     // Data Grid v7+ paints each header cell; keep them transparent so the
     // columnHeaders background below shows through.
     "& .MuiDataGrid-columnHeader, & .MuiDataGrid-filler, & .MuiDataGrid-scrollbarFiller": {
       backgroundColor: "transparent",
     },
     "& .MuiDataGrid-columnHeaders": {
-      backgroundColor: isDarkMode ? c.bgElevated : c.bgHeaderRow,
-      color: isDarkMode ? "#cfe0f5" : "#263447",
-      borderBottomColor: isDarkMode ? "rgba(123, 161, 207, 0.28)" : "rgba(224, 224, 224, 1)",
+      backgroundColor: c.bgHeaderRow,
+      color: c.textPrimary,
+      borderBottomColor: c.gridBorder,
     },
     "& .MuiDataGrid-columnHeaderTitle": {
       fontWeight: 700,
     },
     "& .MuiDataGrid-cell": {
-      borderBottomColor: isDarkMode ? "rgba(123, 161, 207, 0.16)" : "rgba(224, 224, 224, 1)",
+      borderBottomColor: c.gridCellBorder,
       color: gridTextColor,
     },
     "& .MuiDataGrid-row:hover": {
-      backgroundColor: isDarkMode ? "rgba(71, 137, 213, 0.12)" : "#f7fbff",
+      backgroundColor: c.rowHoverSubtle,
     },
     "& .MuiDataGrid-withBorderColor": {
-      borderColor: isDarkMode ? "rgba(123, 161, 207, 0.2)" : undefined,
+      borderColor: c.gridBorder,
     },
     "& .MuiDataGrid-virtualScroller": {
-      backgroundColor: isDarkMode ? c.bgSurface : "#ffffff",
+      backgroundColor: c.bgTable,
     },
     "& .MuiDataGrid-overlay": {
       color: gridMutedColor,
-      backgroundColor: isDarkMode ? c.bgSurface : "#ffffff",
+      backgroundColor: c.bgTable,
     },
   };
 
   const buttonStyles = {
     build: {
       backgroundColor: c.primaryMain,
-      color: "#fff",
+      color: c.textOnPrimary,
       "&:hover": {
-        backgroundColor: isDarkMode ? c.primaryHover : "#0E1326",
+        backgroundColor: c.primaryHover,
       },
     },
     deploy: {
       backgroundColor: c.successBtn,
-      color: "#fff",
+      color: c.textOnPrimary,
       "&:hover": {
         backgroundColor: c.successBtnHover,
       },
     },
     stop: {
       backgroundColor: c.dangerBtn,
-      color: "#fff",
+      color: c.textOnPrimary,
       "&:hover": {
         backgroundColor: c.dangerBtnHover,
       },
@@ -135,7 +133,7 @@ function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
       width: 220,
       renderCell: (params) => (
         <Box sx={{ display: "flex", alignItems: "center" }}>
-          <StatusIndicator status={params.value} isDarkMode={isDarkMode} />
+          <StatusIndicator status={params.value} />
           {params.value}
         </Box>
       ),

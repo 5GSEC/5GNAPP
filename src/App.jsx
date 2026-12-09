@@ -12,18 +12,16 @@ import { BsIconProvider } from "./bs/bs";
 import MenuNavBar from "./menubar/MenuNavBar";
 import AppRoutes from "./routes";
 import { GenAIProvider } from "./contexts/GenAIContext";
-import { ColorModeProvider, useColorMode } from "./contexts/ColorModeContext";
+import { ColorModeProvider } from "./contexts/ColorModeContext";
 import { createQueryClient } from "./api";
 
 const queryClient = createQueryClient();
 
-/* Layout shell – reads the color mode so the container can toggle the
-   dashboard chrome (`.theme-dark`) styles defined in App.css. */
+/* Layout shell: sidebar, routed page content and the chatbot. Colors follow
+   the theme via tokens / CSS variables, so the shell needs no mode checks. */
 function AppShell() {
-  const { isDarkMode } = useColorMode();
-
   return (
-    <div className={`container ${isDarkMode ? "theme-dark" : ""}`} style={{ display: "flex" }}>
+    <div className="container" style={{ display: "flex" }}>
       <MenuNavBar />
       <div className="content" style={{ flex: 1 }}>
         <AppRoutes />

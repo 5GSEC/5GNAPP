@@ -1,7 +1,9 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
+import GlobalStyles from "@mui/material/GlobalStyles";
 import { createAppTheme } from "../theme/createAppTheme";
+import { tokensToCssVars } from "../theme/tokens";
 
 const STORAGE_KEY = "5gnapp_color_mode";
 
@@ -45,6 +47,8 @@ export function ColorModeProvider({ children }) {
   }, [mode]);
 
   const theme = useMemo(() => createAppTheme(mode), [mode]);
+  // Expose every token as a CSS variable (e.g. var(--app-bg-panel)) for .css files.
+  const cssVars = useMemo(() => ({ ":root": tokensToCssVars(theme.custom) }), [theme]);
 
   const value = useMemo(
     () => ({
@@ -60,6 +64,7 @@ export function ColorModeProvider({ children }) {
     <ColorModeContext.Provider value={value}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
+        <GlobalStyles styles={cssVars} />
         {children}
       </ThemeProvider>
     </ColorModeContext.Provider>

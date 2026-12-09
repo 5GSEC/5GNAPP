@@ -29,11 +29,11 @@ import {
   metadataFields 
 } from "../ue/ue";
 import ReactDOM from 'react-dom';
+import * as recipes from "../theme/recipes";
 
 function NetworkOverview({ network, events }) {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const [viewMode, setViewMode] = useState('table'); // 'icon' or 'table'
   const [ueDeviceTypes, setUeDeviceTypes] = useState({}); // Store UE device types
   const [showUeDetails, setShowUeDetails] = useState({}); // Track which UEs show details
@@ -52,24 +52,19 @@ function NetworkOverview({ network, events }) {
   const iconColor = c.accent;
   const hoverBg = c.rowHover;
   const activeControlBg = c.controlActiveBg;
-  const inactiveControlColor = isDarkMode ? "#8fa7c4" : "#666";
-  const tableHeaderBg = isDarkMode ? "#102844" : "#e8f0fe";
+  const inactiveControlColor = c.textMuted;
+  const tableHeaderBg = c.bgTableHeader;
   const buttonSx = {
     fontSize: '12px',
     padding: '4px 8px',
     minWidth: 'auto',
-    borderColor: isDarkMode ? "rgba(143, 190, 245, 0.58)" : '#11182E',
-    color: isDarkMode ? "#d8eaff" : '#11182E',
-    '&:hover': {
-      borderColor: isDarkMode ? "#9dccff" : '#2d3c6b',
-      backgroundColor: isDarkMode ? "rgba(35, 79, 138, 0.72)" : 'rgba(17, 24, 46, 0.04)'
-    }
+    ...recipes.outlinedButtonSx(theme),
   };
   const modalSx = {
-    background: isDarkMode ? "#071528" : "#f8fafd",
+    background: c.bgSubtle,
     color: bodyColor,
     border: `1px solid ${borderColor}`,
-    boxShadow: isDarkMode ? "0 12px 32px rgba(0,0,0,0.46)" : "0 4px 12px rgba(0,0,0,0.15)",
+    boxShadow: c.shadowPopover,
   };
   const modalHeaderSx = {
     display: 'flex',
@@ -116,10 +111,9 @@ function NetworkOverview({ network, events }) {
       width: "99%",
       maxWidth: "100%",
       padding: "10px",
+      ...recipes.panelSx(theme),
       backgroundColor: panelBg,
       color: titleColor,
-      border: isDarkMode ? `1px solid ${borderColor}` : "1px solid transparent",
-      boxShadow: isDarkMode ? "0 10px 24px rgba(0, 0, 0, 0.34)" : undefined
     }}>
       <Box sx={{ padding: "16px 16px 0 16px" }}>
         <Box sx={{ 
@@ -189,7 +183,7 @@ function NetworkOverview({ network, events }) {
               background: surfaceBg,
               borderRadius: 8,
               border: `1px solid ${borderColor}`,
-              boxShadow: isDarkMode ? "0 2px 10px rgba(0,0,0,0.26)" : "0 2px 8px rgba(35,48,90,0.04)",
+              boxShadow: c.shadowRaised,
               overflow: "auto",
               maxHeight: "600px",
               overflowX: "auto"
@@ -197,8 +191,8 @@ function NetworkOverview({ network, events }) {
           >
             {/* Table Header */}
             {/* <Box sx={{
-              background: 'linear-gradient(90deg, #11182E 60%, #2d3c6b 100%)',
-              color: '#fff',
+              background: c.headerGradient,
+              color: c.textOnPrimary,
               padding: "16px",
               borderTopLeftRadius: 8,
               borderTopRightRadius: 8,
@@ -278,7 +272,7 @@ function NetworkOverview({ network, events }) {
                       '& .MuiAccordionSummary-root': {
                         opacity: 0.6,
                         filter: 'grayscale(30%)',
-                        backgroundColor: isDarkMode ? 'rgba(123, 161, 207, 0.08)' : 'rgba(128, 128, 128, 0.05)'
+                        backgroundColor: c.bgHoverSubtle
                       },
                       '& .MuiAccordionDetails-root': {
                         opacity: 0.6,
@@ -355,7 +349,7 @@ function NetworkOverview({ network, events }) {
                     {/* Report Period */}
                     {/* <Box sx={{ 
                       minWidth: '120px', 
-                      color: '#666',
+                      color: c.textMuted,
                       fontSize: 15
                     }}>
                       Report Period: {bsData.report_period || 'N/A'}
@@ -486,9 +480,9 @@ function NetworkOverview({ network, events }) {
                                       MenuProps={{
                                         PaperProps: {
                                           sx: {
-                                            backgroundColor: isDarkMode ? "#071528" : "#ffffff",
+                                            backgroundColor: c.bgPanel,
                                             color: bodyColor,
-                                            border: isDarkMode ? `1px solid ${borderColor}` : undefined,
+                                            border: c.outlineBorder,
                                             "& .MuiMenuItem-root:hover": {
                                               backgroundColor: hoverBg
                                             },
@@ -501,12 +495,12 @@ function NetworkOverview({ network, events }) {
                                       sx={{
                                         fontSize: '15px',
                                         color: bodyColor,
-                                        backgroundColor: isDarkMode ? "#071528" : "#ffffff",
+                                        backgroundColor: c.bgPanel,
                                         '& .MuiOutlinedInput-notchedOutline': {
                                           borderColor: borderColor
                                         },
                                         '&:hover .MuiOutlinedInput-notchedOutline': {
-                                          borderColor: isDarkMode ? "#7fb2ee" : "#9fb8d3"
+                                          borderColor: c.inputBorderHover
                                         },
                                         '& .MuiSvgIcon-root': {
                                           color: bodyColor

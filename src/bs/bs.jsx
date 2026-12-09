@@ -3,7 +3,7 @@ import './bs.css';
 import UeIcon from '../ue/ue';
 import bsIcon from '../assets/bs.png';
 import { format } from 'date-fns';
-import { Box } from '@mui/material';
+import { Box, useTheme } from '@mui/material';
 import { parseTimestamp } from '../utils/time';
 
 const HoverContext = createContext();
@@ -25,6 +25,7 @@ function everyOtherDegree(index, length) {
 }
 
 const BsIcon = ({ bsId, bsData, bsEvent, ueData = {} }) => {
+  const c = useTheme().custom;
   const [isHovered, setIsHovered]   = useState(false);
   const [mousePos, setMousePos]     = useState({ x: 0, y: 0 });
   const iconContainerRef            = useRef(null);
@@ -60,7 +61,7 @@ const BsIcon = ({ bsId, bsData, bsEvent, ueData = {} }) => {
       {isHovered && !hoveredUeId && (
         <Box
           className="bs-showinfo"
-          sx={{ background: "#f8fafd", transform: 'translate(50%, 35%)', maxHeight: 320, overflowY: "auto", borderRadius: 2, p: 2 }}
+          sx={{ background: c.bgSubtle, color: c.textPrimary, transform: 'translate(50%, 35%)', maxHeight: 320, overflowY: "auto", borderRadius: 2, p: 2 }}
         >
           <p><strong>Base Station ID</strong>: {bsId}</p>
           <p><strong>MCC</strong>: {bsData.mcc}</p>

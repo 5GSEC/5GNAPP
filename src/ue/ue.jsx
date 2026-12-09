@@ -20,6 +20,7 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ReactDOM from 'react-dom';
+import { useTheme } from '@mui/material/styles';
 import { parseTimestamp } from '../utils/time';
 
 const fieldsToRender = [
@@ -140,6 +141,7 @@ function parseUENASIntegrityAlg(nas_integrity_alg) {
 
 
 const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIsBsHovered, setBsHoverId, angle, fade}) => {
+    const c = useTheme().custom;
     const [showInfo, setShowInfo] = useState(false);
     const [MouseClicked, setMouseClicked] = useState(false); // New state variable
     const ueIconRef = useRef(null);
@@ -156,7 +158,7 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
         if (!ueIcon) return;
     
         // Default to transparent
-        let bgColor = 'rgba(0,0,0,0)';
+        let bgColor = 'transparent';
 
         if (ueData && ueEvent) {
           let foundLevel = null;
@@ -172,17 +174,17 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
             }
           }
           if (foundLevel === "Critical") {
-            bgColor = 'rgba(255, 0, 0, 0.25)'; // Red
+            bgColor = c.tintCritical;
           } else if (foundLevel === "Warning") {
-            bgColor = 'rgba(255, 215, 0, 0.25)'; // Yellow
+            bgColor = c.tintWarning;
           } else if (foundLevel === "Info") {
-            bgColor = 'rgba(0, 255, 0, 0.18)'; // Green
+            bgColor = c.tintInfo;
           }
         }
 
         ueIcon.style.background = bgColor;
         ueIcon.style.opacity = fade ? 0.5 : 1;
-      }, [ueData, ueId, ueEvent]);
+      }, [ueData, ueId, ueEvent, c]);
 
   const handleUeMouseOnEnter = (e) => {
     if (MouseClicked)
@@ -325,7 +327,8 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
                     position: 'absolute',
                     top: infoPos.top - 10,
                     left: infoPos.left,
-                    background: "#f8fafd",
+                    background: c.bgSubtle,
+                    color: c.textPrimary,
                     maxHeight: 320,
                     overflowY: "auto",
                     borderRadius: 2,
@@ -443,9 +446,10 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
               top: '60%',
               left: '60%',
               transform: 'translate(-50%, -50%)',
-              backgroundColor: '#fff',
+              backgroundColor: c.bgPanel,
+              color: c.textPrimary,
               padding: '16px',
-              border: '2px solid #ccc',
+              border: `2px solid ${c.border}`,
               borderRadius: 2,
               width: '1000px',
               height: '450px',
@@ -487,7 +491,7 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
                       "nas_cipher_alg",
                       "nas_integrity_alg",
                     ].map((label) => (
-                      <TableCell key={label} sx={{ fontWeight: "bold", backgroundColor: "#f2f2f2" }}>
+                      <TableCell key={label} sx={{ fontWeight: "bold", backgroundColor: c.bgTableHeader }}>
                         {label}
                       </TableCell>
                     ))}
@@ -533,7 +537,7 @@ const UeIcon = ({ ueData, ueId, ueEvent, isHovered, click, setHoveredUeId, setIs
                 <TableHead>
                   <TableRow>
                     {metadataFields.map((fld) => (
-                      <TableCell key={fld} sx={{ fontWeight: "bold", backgroundColor: "#f2f2f2" }}>
+                      <TableCell key={fld} sx={{ fontWeight: "bold", backgroundColor: c.bgTableHeader }}>
                         {fld}
                       </TableCell>
                     ))}

@@ -1,17 +1,24 @@
 import { createTheme } from "@mui/material/styles";
-import { getTokens } from "./tokens";
+import { getTokens, type AppTokens, type ColorMode } from "./tokens";
+
+declare module "@mui/material/styles" {
+  interface Theme {
+    /** App design tokens for the current color mode (see tokens.ts). */
+    custom: AppTokens;
+  }
+  interface ThemeOptions {
+    custom?: AppTokens;
+  }
+}
 
 /**
  * Builds the MUI theme for a given color mode.
  *
- * The design tokens (see `tokens.js`) are mapped onto the standard MUI palette
- * slots so that MUI components and `sx` shorthands inherit them automatically,
- * and the full token set is also exposed under `theme.custom` for app-specific
- * needs (gradients, status colors, surfaces, etc.).
- *
- * @param {"dark"|"light"} mode
+ * Tokens are mapped onto the standard MUI palette so MUI components and `sx`
+ * shorthands (e.g. `color: "text.secondary"`, `variant="contained"`) follow the
+ * theme automatically. The full token set is exposed as `theme.custom`.
  */
-export function createAppTheme(mode) {
+export function createAppTheme(mode: ColorMode) {
   const tokens = getTokens(mode);
 
   return createTheme({
@@ -19,6 +26,8 @@ export function createAppTheme(mode) {
       mode,
       primary: {
         main: tokens.primaryMain,
+        // Contained buttons use primary.dark on hover.
+        dark: tokens.primaryHover,
         contrastText: "#ffffff",
       },
       success: { main: tokens.success },
@@ -34,7 +43,6 @@ export function createAppTheme(mode) {
         secondary: tokens.textMuted,
       },
     },
-    // App-specific tokens, available via useTheme().custom.*
     custom: tokens,
   });
 }

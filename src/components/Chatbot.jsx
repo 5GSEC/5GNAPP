@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import './Chatbot.css';
 import {
   Box,
   Paper,
@@ -20,21 +19,20 @@ import SmartToyIcon from '@mui/icons-material/SmartToy';
 import PersonIcon from '@mui/icons-material/Person';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
+import * as recipes from "../theme/recipes";
 
 export default function Chatbot() {
   const theme = useTheme();
   const c = theme.custom;
-  const isDarkMode = theme.palette.mode === "dark";
   const [open, setOpen] = useState(false);
   const [inputText, setInputText] = useState('');
   const [isBotTyping, setIsBotTyping] = useState(false);
-  const panelBg = isDarkMode ? 'rgba(7, 21, 40, 0.94)' : 'rgba(255,255,255,0.85)';
   const headerBg = c.chatHeaderGradient;
   const bodyText = c.textPrimary;
   const mutedText = c.textMuted;
-  const borderColor = isDarkMode ? 'rgba(143, 190, 245, 0.24)' : 'rgba(200,200,200,0.3)';
-  const userBubbleBg = isDarkMode ? c.primaryMain : c.accent;
-  const botBubbleBg = isDarkMode ? c.bgElevated : c.bgSurface;
+  const borderColor = c.border;
+  const userBubbleBg = c.chatUserBubble;
+  const botBubbleBg = c.chatBotBubble;
   const inputBg = c.bgInput;
   const accentColor = c.accentStrong;
 
@@ -104,12 +102,12 @@ export default function Chatbot() {
             size="large"
             onClick={toggleOpen}
             sx={{
-              background: isDarkMode ? 'rgba(35, 79, 138, 0.92)' : 'rgba(17,24,46,0.85)',
-              color: '#fff',
-              boxShadow: isDarkMode ? '0 10px 24px rgba(0, 0, 0, 0.38)' : 3,
+              background: c.fabBg,
+              color: c.textOnPrimary,
+              boxShadow: c.shadowFab,
               backdropFilter: 'blur(6px)',
-              border: isDarkMode ? '1px solid rgba(143, 190, 245, 0.35)' : '1px solid transparent',
-              '&:hover': { backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b' },
+              border: c.panelBorder,
+              '&:hover': { backgroundColor: c.primaryHover },
             }}
           >
             <ChatBubbleOutlineIcon fontSize="large" />
@@ -129,10 +127,8 @@ export default function Chatbot() {
             flexDirection: 'column',
             borderRadius: 4,
             overflow: 'hidden',
-            background: panelBg,
+            ...recipes.overlaySx(theme),
             backdropFilter: 'blur(12px)',
-            border: `1px solid ${borderColor}`,
-            boxShadow: isDarkMode ? '0 18px 48px rgba(0, 0, 0, 0.46)' : undefined,
           }}
         >
           {/* Header */}
@@ -150,15 +146,15 @@ export default function Chatbot() {
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <SupportAgentIcon sx={{ fontSize: 28, color: accentColor }} />
-              <Typography variant="subtitle1" fontWeight="bold" sx={{ color: 'white' }}>
+              <Typography variant="subtitle1" fontWeight="bold" sx={{ color: c.textOnPrimary }}>
                 MobiLLM Chat
               </Typography>
             </Box>
             <Box>
-              <IconButton size="small" onClick={handleClearHistory} sx={{ color: 'white', '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)' } }} title="Clear chat history">
+              <IconButton size="small" onClick={handleClearHistory} sx={{ color: c.textOnPrimary, '&:hover': { backgroundColor: c.hoverOnPrimary } }} title="Clear chat history">
                 <DeleteOutlineIcon />
               </IconButton>
-              <IconButton size="small" onClick={toggleOpen} sx={{ color: 'white', '&:hover': { backgroundColor: 'rgba(255,255,255,0.12)' } }}>
+              <IconButton size="small" onClick={toggleOpen} sx={{ color: c.textOnPrimary, '&:hover': { backgroundColor: c.hoverOnPrimary } }}>
                 <CloseIcon />
               </IconButton>
             </Box>
@@ -169,7 +165,7 @@ export default function Chatbot() {
               flex: 1,
               p: 2,
               overflowY: 'auto',
-              bgcolor: isDarkMode ? 'rgba(0, 10, 25, 0.42)' : 'transparent',
+              bgcolor: c.bgSunken,
               display: 'flex',
               flexDirection: 'column',
               gap: 1.5,
@@ -188,30 +184,30 @@ export default function Chatbot() {
                 <Avatar
                   sx={{
                     bgcolor: msg.sender === 'user' ? userBubbleBg : botBubbleBg,
-                    color: msg.sender === 'user' ? '#ffffff' : accentColor,
-                    border: isDarkMode && msg.sender !== 'user' ? `1px solid ${borderColor}` : 'none',
+                    color: msg.sender === 'user' ? c.textOnPrimary : accentColor,
+                    border: msg.sender !== 'user' ? c.outlineBorder : 'none',
                     width: 32,
                     height: 32,
                   }}
                 >
                   {msg.sender === 'user'
-                    ? <PersonIcon sx={{ color: 'white' }} />
-                    : <SupportAgentIcon sx={{ color: msg.sender === 'user' ? 'white' : accentColor }} />}
+                    ? <PersonIcon sx={{ color: c.textOnPrimary }} />
+                    : <SupportAgentIcon sx={{ color: accentColor }} />}
                 </Avatar>
                 <Box
                   sx={{
                     bgcolor: msg.sender === 'user' ? userBubbleBg : botBubbleBg,
-                    color: msg.sender === 'user' ? '#fff' : bodyText,
+                    color: msg.sender === 'user' ? c.textOnPrimary : bodyText,
                     px: 2,
                     py: 1,
                     borderRadius: 2,
                     maxWidth: '75%',
                     whiteSpace: 'pre-line',
                     fontSize: 15,
-                    boxShadow: isDarkMode ? '0 4px 12px rgba(0, 0, 0, 0.24)' : 1,
+                    boxShadow: c.shadowBubble,
                     border: msg.sender === 'user'
-                      ? `1px solid ${isDarkMode ? 'rgba(143, 190, 245, 0.28)' : '#11182E'}`
-                      : `1px solid ${isDarkMode ? borderColor : '#e0e4ef'}`,
+                      ? `1px solid ${c.borderStrong}`
+                      : `1px solid ${c.border}`,
                   }}
                 >
                   {msg.text}
@@ -220,7 +216,7 @@ export default function Chatbot() {
             ))}
             {isBotTyping && (
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
-                <Avatar sx={{ bgcolor: botBubbleBg, color: accentColor, border: isDarkMode ? `1px solid ${borderColor}` : 'none', width: 32, height: 32 }}>
+                <Avatar sx={{ bgcolor: botBubbleBg, color: accentColor, border: c.outlineBorder, width: 32, height: 32 }}>
                   <SupportAgentIcon sx={{ color: accentColor }} />
                 </Avatar>
                 <Box
@@ -231,8 +227,8 @@ export default function Chatbot() {
                     py: 1,
                     borderRadius: 2,
                     fontSize: 15,
-                    boxShadow: isDarkMode ? '0 4px 12px rgba(0, 0, 0, 0.24)' : 1,
-                    border: isDarkMode ? `1px solid ${borderColor}` : 'none',
+                    boxShadow: c.shadowBubble,
+                    border: c.outlineBorder,
                   }}
                 >
                   <CircularProgress size={18} sx={{ mr: 1, color: accentColor }} /> MobiLLM is thinking...
@@ -249,7 +245,7 @@ export default function Chatbot() {
                 alignItems: 'center',
                 p: 1.2,
                 borderTop: `1px solid ${borderColor}`,
-                bgcolor: isDarkMode ? '#071528' : '#f3f6fa',
+                bgcolor: c.bgSubtle,
                 gap: 1,
             }}
           >
@@ -273,13 +269,13 @@ export default function Chatbot() {
                   opacity: 1,
                 },
                 '& .MuiOutlinedInput-notchedOutline': {
-                  borderColor: isDarkMode ? 'rgba(143, 190, 245, 0.35)' : '#11182E',
+                  borderColor: c.borderStrong,
                 },
                 '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': {
-                  borderColor: isDarkMode ? '#8fbfff' : '#2d3c6b',
+                  borderColor: c.inputBorderHover,
                 },
                 '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                  borderColor: isDarkMode ? '#8fbfff' : '#11182E',
+                  borderColor: c.accentStrong,
                   borderWidth: 2,
                 },
               }}
@@ -288,18 +284,18 @@ export default function Chatbot() {
             <Button
               variant="contained"
               sx={{
-                backgroundColor: isDarkMode ? '#234f8a' : '#11182E',
-                color: '#fff',
+                backgroundColor: c.primaryMain,
+                color: c.textOnPrimary,
                 minWidth: 0,
                 px: 2,
                 borderRadius: 2,
                 boxShadow: 1,
                 '&:hover': {
-                  backgroundColor: isDarkMode ? '#2f66ad' : '#2d3c6b',
+                  backgroundColor: c.primaryHover,
                 },
                 '&.Mui-disabled': {
-                  backgroundColor: isDarkMode ? 'rgba(143, 190, 245, 0.18)' : undefined,
-                  color: isDarkMode ? 'rgba(219, 232, 247, 0.45)' : undefined,
+                  backgroundColor: c.btnDisabledBg,
+                  color: c.btnDisabledText,
                 },
               }}
               endIcon={<SendIcon />}
