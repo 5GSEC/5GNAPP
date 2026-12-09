@@ -6,7 +6,7 @@ import { XAppsLayout, XAppsIndex, MobiflowAuditorPage } from "./pages/xapps/XApp
 
 // Pages are code-split: each one is downloaded the first time it is visited.
 const DashboardPage = lazy(() => import("./pages/DashboardPage"));
-const IssuesPage = lazy(() => import("./pages/IssuesPage"));
+const IssuesPage = lazy(() => import("./features/issues/IssuesPage"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const CompliancePage = lazy(() => import("./pages/CompliancePage"));

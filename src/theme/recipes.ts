@@ -7,7 +7,11 @@
  *
  * Usage: `sx={{ ...panelSx(theme), width: "100%" }}`
  */
+import type { ComponentProps } from "react";
 import type { Theme } from "@mui/material/styles";
+import type DiffViewer from "react-diff-viewer-continued";
+
+type DiffViewerStyles = NonNullable<ComponentProps<typeof DiffViewer>["styles"]>;
 
 /** Card/panel surface: background, text color, border and shadow. */
 export const panelSx = ({ custom: c }: Theme) => ({
@@ -46,7 +50,7 @@ export const outlinedInputSx = ({ custom: c }: Theme) => ({
 });
 
 /** `styles` prop for react-diff-viewer-continued. */
-export const diffViewerStyles = (theme: Theme) => {
+export const diffViewerStyles = (theme: Theme): DiffViewerStyles => {
   const c = theme.custom;
   const isDark = theme.palette.mode === "dark";
   return {

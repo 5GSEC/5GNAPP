@@ -183,32 +183,6 @@ export function fetchServiceStatus(setService) {
     });
 }
 
-export function sendLLMResumeCommand(payload) {
-  return fetch(apiUrl("/mobillm/sendLLMResumeCommand"), {
-    method: "POST",
-    headers: JSON_HEADERS,
-    body: JSON.stringify(payload)
-  })
-    .then(response => {
-      if (!response.ok) {
-        // If not 2xx, read error JSON and throw
-        return response.json().then(data => {
-          throw new Error(`HTTP ${response.status} - ${data.error}\nLogs: ${JSON.stringify(data.logs)}`);
-        });
-      }
-      // If 2xx, parse JSON
-      return response.json();
-    })
-    .then(data => {
-      // Return data to the caller
-      return data;
-    })
-    .catch(error => {
-      console.error("Send Resume command error:", error);
-      // Rethrow so the caller can catch in try/catch
-      throw error;
-    });
-}
 
 /* -------------------------------------------
    NEW: MobieXpert rules.pbest helpers
@@ -247,20 +221,6 @@ export function getComplianceData() {
     });
 }
 
-/**
- * Runs the MobiLLM security analysis for a single event prompt.
- * @param {string} message
- */
-export function fetchSecurityAnalysis(message) {
-  return fetch(apiUrl("/mobillm/security_analysis"), {
-    method: "POST",
-    headers: JSON_HEADERS,
-    body: JSON.stringify({ message }),
-  }).then(async (res) => {
-    const data = await res.json();
-    return { res, data };
-  });
-}
 
 /**
  * Sends a chat message to the MobiLLM agent.

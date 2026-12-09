@@ -129,6 +129,8 @@ export interface SecurityAnalysisResponse {
   interrupt_prompt?: string;
   original_config?: ConfigPayload;
   updated_config?: ConfigPayload;
+  /** Resume only: human-readable result of the approved/denied action. */
+  outcome?: string;
 }
 
 /** Body of POST /mobillm/sendLLMResumeCommand */

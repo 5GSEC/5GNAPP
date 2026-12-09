@@ -1,22 +1,26 @@
-import React from "react";
+import type { ReactNode } from "react";
 import { Box, Typography, useTheme } from "@mui/material";
+
+interface PageHeaderProps {
+  /** Small uppercase brand line above the title. */
+  eyebrow?: string;
+  title: string;
+  /** Optional supporting line below the title. */
+  subtitle?: string;
+  /** Optional right-aligned actions. */
+  actions?: ReactNode;
+}
 
 /**
  * Shared page header that matches the dashboard title style
- * (eyebrow + title + optional subtitle). Colors are theme-driven so it stays
- * consistent across light/dark modes.
- *
- * @param {string} [eyebrow]  small uppercase brand line above the title
- * @param {string} title      the page title
- * @param {string} [subtitle] optional supporting line below the title
- * @param {React.ReactNode} [actions] optional right-aligned actions
+ * (eyebrow + title + optional subtitle). Colors come from theme tokens.
  */
 function PageHeader({
   eyebrow = "5G Native Security Operations",
   title,
   subtitle,
   actions,
-}) {
+}: PageHeaderProps) {
   const theme = useTheme();
   const c = theme.custom;
 

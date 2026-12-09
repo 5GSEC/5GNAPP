@@ -11,7 +11,7 @@ import Chatbot from "./components/Chatbot";
 import { BsIconProvider } from "./bs/bs";
 import MenuNavBar from "./menubar/MenuNavBar";
 import AppRoutes from "./routes";
-import { GenAIProvider } from "./contexts/GenAIContext";
+import { AnalysisProvider } from "./features/issues/analysis/AnalysisProvider";
 import { ColorModeProvider } from "./contexts/ColorModeContext";
 import { createQueryClient } from "./api";
 
@@ -35,13 +35,13 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ColorModeProvider>
-        <GenAIProvider>
+        <AnalysisProvider>
           <BsIconProvider>
             <BrowserRouter>
               <AppShell />
             </BrowserRouter>
           </BsIconProvider>
-        </GenAIProvider>
+        </AnalysisProvider>
       </ColorModeProvider>
     </QueryClientProvider>
   );
