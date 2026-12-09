@@ -5,13 +5,13 @@ import { Box, CircularProgress } from "@mui/material";
 import { XAppsLayout, XAppsIndex, MobiflowAuditorPage } from "./pages/xapps/XAppsLayout";
 
 // Pages are code-split: each one is downloaded the first time it is visited.
-const DashboardPage = lazy(() => import("./pages/DashboardPage"));
-const IssuesPage = lazy(() => import("./features/issues/IssuesPage"));
-const ProfilePage = lazy(() => import("./pages/ProfilePage"));
-const SettingsPage = lazy(() => import("./pages/SettingsPage"));
-const CompliancePage = lazy(() => import("./pages/CompliancePage"));
-const MobieXpertPage = lazy(() => import("./pages/MobieXpertPage"));
-const MobiLLMPage = lazy(() => import("./pages/MobiLLMPage"));
+const DashboardPage = lazy(() => import("./pages/dashboard/DashboardPage"));
+const IssuesPage = lazy(() => import("./pages/issues/IssuesPage"));
+const ProfilePage = lazy(() => import("./pages/profile/ProfilePage"));
+const SettingsPage = lazy(() => import("./pages/settings/SettingsPage"));
+const CompliancePage = lazy(() => import("./pages/compliance/CompliancePage"));
+const MobieXpertPage = lazy(() => import("./pages/xapps/MobieXpertPage"));
+const MobiLLMPage = lazy(() => import("./pages/mobillm/MobiLLMPage"));
 
 function PageFallback() {
   return (

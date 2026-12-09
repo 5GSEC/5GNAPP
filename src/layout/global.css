@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* App shell */
+/* Colors come from design tokens exposed as CSS variables (--app-*), which
+   ColorModeProvider sets for the current color mode. See src/theme/tokens.ts. */
+
+.App {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 35vh;
+  width: 100%;
+  gap: 200px;
+  padding-top: 180px;
+}
+
+/* Background is theme-driven via MUI CssBaseline (palette.background.default). */
+.container {
+  display: flex;
+  min-height: 120vh;
+}
+
+/* Content styles */
+.content {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+}

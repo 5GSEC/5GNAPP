@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, Outlet } from "react-router-dom";
 import { Box } from "@mui/material";
-import PageHeader from "../../components/PageHeader";
+import PageHeader from "../../layout/PageHeader";
 
 /* Parent layout for /xapps – keeps sidebar and renders children via <Outlet />. */
 export function XAppsLayout() {

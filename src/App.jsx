@@ -2,17 +2,16 @@
  * App.js  – 5GNAPP application shell (providers + layout)
  ******************************************************/
 
-import "./App.css";
 import React from "react";
 import { BrowserRouter } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 
-import Chatbot from "./components/Chatbot";
-import { BsIconProvider } from "./bs/bs";
-import MenuNavBar from "./menubar/MenuNavBar";
+import Chatbot from "./layout/Chatbot";
+import { BsIconProvider } from "./pages/dashboard/topology/BaseStation";
+import MenuNavBar from "./layout/MenuNavBar";
 import AppRoutes from "./routes";
-import { AnalysisProvider } from "./features/issues/analysis/AnalysisProvider";
-import { ColorModeProvider } from "./contexts/ColorModeContext";
+import { AnalysisProvider } from "./pages/issues/analysis/AnalysisProvider";
+import { ColorModeProvider } from "./theme/ColorModeContext";
 import { createQueryClient } from "./api";
 
 const queryClient = createQueryClient();

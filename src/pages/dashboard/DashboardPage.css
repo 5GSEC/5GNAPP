@@ -1,0 +1,151 @@
+/* Dashboard header. Colors come from design tokens exposed as CSS variables
+   (--app-*); see src/theme/tokens.ts. */
+
+/* Dashboard title */
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 2px 14px;
+  border-bottom: 1px solid var(--app-divider);
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 6px;
+  color: var(--app-text-eyebrow);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.dashboard-title {
+  margin: 0;
+  color: var(--app-text-title);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(1.45rem, 2.1vw, 2rem);
+  font-weight: 760;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.dashboard-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-status {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--app-chrome-border);
+  border-radius: 6px;
+  background: var(--app-chrome-bg);
+  color: var(--app-chrome-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1;
+  box-shadow: var(--app-chrome-shadow);
+}
+
+.dashboard-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--app-status-dot);
+  box-shadow: 0 0 0 3px var(--app-status-dot-ring);
+}
+
+.dashboard-icon-button,
+.dashboard-profile-button,
+.dashboard-theme-toggle {
+  border: 1px solid var(--app-chrome-border);
+  background: var(--app-chrome-bg);
+  color: var(--app-chrome-text);
+  box-shadow: var(--app-chrome-shadow);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease;
+}
+
+.dashboard-icon-button,
+.dashboard-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.dashboard-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.dashboard-theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  padding: 4px;
+  border-radius: 999px;
+  color: var(--app-chrome-icon);
+}
+
+.dashboard-theme-toggle .theme-icon-active {
+  background: var(--app-chrome-icon-active-bg);
+  color: var(--app-chrome-icon-active-text);
+  box-shadow: inset 0 0 0 1px var(--app-chrome-icon-active-ring);
+}
+
+.dashboard-icon-button:hover,
+.dashboard-profile-button:hover,
+.dashboard-theme-toggle:hover {
+  border-color: var(--app-chrome-hover-border);
+  background: var(--app-chrome-hover-bg);
+  color: var(--app-chrome-hover-text);
+  box-shadow: var(--app-chrome-hover-shadow);
+}
+
+.dashboard-icon-button:active,
+.dashboard-profile-button:active,
+.dashboard-theme-toggle:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(24, 34, 53, 0.08);
+}
+
+.dashboard-icon-button:focus-visible,
+.dashboard-profile-button:focus-visible,
+.dashboard-theme-toggle:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-actions {
+    flex-wrap: wrap;
+  }
+}
