@@ -92,7 +92,11 @@ npm run dev       # start the dev server on http://localhost:3000
 npm run build     # production build into build/
 npm run preview   # serve the production build locally
 npm test          # run unit tests with Vitest
+npm run lint      # check code with ESLint
+npm run format    # format code with Prettier
 ```
+
+The project pins Node 22 in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the repo.
 
 To point the frontend at a backend other than `http://localhost:8080`, set
 `VITE_API_BASE_URL` (for example in a `.env.local` file) before building.
