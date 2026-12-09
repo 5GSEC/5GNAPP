@@ -1,8 +1,7 @@
-import React from "react";
 import { Box, Typography } from "@mui/material";
 import PageHeader from "../../layout/PageHeader";
 
-function ProfilePage() {
+export default function ProfilePage() {
   return (
     <Box sx={{ p: 3 }}>
       <PageHeader title="Profile" />
@@ -10,5 +9,3 @@ function ProfilePage() {
     </Box>
   );
 }
-
-export default ProfilePage;

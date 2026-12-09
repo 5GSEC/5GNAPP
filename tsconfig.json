@@ -13,11 +13,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
 
-    // Existing .js/.jsx files can import and be imported by .ts/.tsx files.
-    // They are not type-checked until they are converted.
-    "allowJs": true,
-    "checkJs": false,
-
     "isolatedModules": true,
     "moduleDetection": "force",
     "resolveJsonModule": true,

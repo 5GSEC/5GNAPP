@@ -1,24 +1,25 @@
-import React from "react";
 import { Link, Outlet } from "react-router-dom";
 import { Box } from "@mui/material";
+
 import PageHeader from "../../layout/PageHeader";
 
-/* Parent layout for /xapps – keeps sidebar and renders children via <Outlet />. */
+/** Parent route for /xapps: renders the selected xApp page. */
 export function XAppsLayout() {
   return (
-    <div style={{ padding: "0 20px 20px", boxSizing: "border-box", width: "100%" }}>
+    <Box sx={{ px: 2.5, pb: 2.5, boxSizing: "border-box", width: "100%" }}>
       <Outlet />
-    </div>
+    </Box>
   );
 }
 
 export function XAppsIndex() {
   return (
-    <p style={{ padding: 20 }}>
-      Select an xApp on the left, or visit<br />
+    <Box component="p" sx={{ p: 2.5 }}>
+      Select an xApp on the left, or visit
+      <br />
       <Link to="mobiexpert">/xapps/mobiexpert</Link>&nbsp;or&nbsp;
       <Link to="mobillm">/xapps/mobillm</Link>.
-    </p>
+    </Box>
   );
 }
 
@@ -29,5 +30,3 @@ export function MobiflowAuditorPage() {
     </Box>
   );
 }
-
-export default XAppsLayout;

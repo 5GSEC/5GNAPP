@@ -1,22 +1,23 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // jsdom has no layout, so the Data Grid's virtualization would render zero rows
 // and cell renderers would never run. Render every row instead.
 vi.mock("@mui/x-data-grid", async (importOriginal) => {
-  const mod = await importOriginal();
-  const DataGrid = (props) => <mod.DataGrid {...props} disableVirtualization />;
+  const mod = await importOriginal<typeof import("@mui/x-data-grid")>();
+  const DataGrid = (props: React.ComponentProps<typeof mod.DataGrid>) => (
+    <mod.DataGrid {...props} disableVirtualization />
+  );
   return { ...mod, DataGrid };
 });
 
 import AppRoutes from "../routes";
-import { ColorModeProvider } from "../theme/ColorModeContext";
-import { AnalysisProvider } from "../pages/issues/analysis/AnalysisProvider";
+import { AppProviders } from "../AppProviders";
 
 // Minimal backend responses: one base station with one UE and one event.
-const BACKEND = {
+const BACKEND: Record<string, unknown> = {
   "/fetchSdlData": {
     20000: {
       mcc: "001",
@@ -69,7 +70,7 @@ const BACKEND = {
 
 // Each page waits for text that only appears once backend data has rendered,
 // so cell renderers and data-driven components actually run.
-const PAGES = [
+const PAGES: [string, RegExp][] = [
   ["/dashboard", /^MobieXpert xApp$/],
   ["/issues", /Blind DoS/],
   ["/compliance", /^TLS$/],
@@ -79,25 +80,21 @@ const PAGES = [
   ["/profile", /./],
 ];
 
-function renderAt(path) {
+function renderAt(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <QueryClientProvider client={client}>
-      <ColorModeProvider>
-        <AnalysisProvider>
-          <MemoryRouter initialEntries={[path]}>
-            <AppRoutes />
-          </MemoryRouter>
-        </AnalysisProvider>
-      </ColorModeProvider>
-    </QueryClientProvider>,
+    <AppProviders queryClient={client}>
+      <MemoryRouter initialEntries={[path]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </AppProviders>,
   );
 }
 
 beforeEach(() => {
   vi.stubGlobal(
     "fetch",
-    vi.fn(async (url) => {
+    vi.fn(async (url: string) => {
       const body = BACKEND[new URL(url).pathname] ?? {};
       const text = typeof body === "string" ? body : JSON.stringify(body);
       return new Response(text, { status: 200 });
@@ -112,7 +109,11 @@ beforeEach(() => {
       disconnect() {}
     },
   );
-  window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  window.matchMedia ??= (() => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  })) as unknown as typeof window.matchMedia;
 });
 
 afterEach(() => {

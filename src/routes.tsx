@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from "react";
+import { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Box, CircularProgress } from "@mui/material";
 
@@ -13,6 +13,10 @@ const CompliancePage = lazy(() => import("./pages/compliance/CompliancePage"));
 const MobieXpertPage = lazy(() => import("./pages/xapps/MobieXpertPage"));
 const MobiLLMPage = lazy(() => import("./pages/mobillm/MobiLLMPage"));
 
+function NotFound({ what }: { what: string }) {
+  return <Box sx={{ p: 2.5 }}>{what} Not Found</Box>;
+}
+
 function PageFallback() {
   return (
     <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 10 }}>
@@ -21,7 +25,7 @@ function PageFallback() {
   );
 }
 
-function AppRoutes() {
+export default function AppRoutes() {
   return (
     <Suspense fallback={<PageFallback />}>
       <Routes>
@@ -37,14 +41,12 @@ function AppRoutes() {
           <Route path="mobiexpert" element={<MobieXpertPage />} />
           <Route path="mobiflow-auditor" element={<MobiflowAuditorPage />} />
           <Route path="mobillm" element={<MobiLLMPage />} />
-          <Route path="*" element={<div style={{ padding: 20 }}>xApp Not Found</div>} />
+          <Route path="*" element={<NotFound what="xApp" />} />
         </Route>
 
         <Route path="/settings" element={<SettingsPage />} />
-        <Route path="*" element={<div style={{ padding: 20 }}>Page Not Found</div>} />
+        <Route path="*" element={<NotFound what="Page" />} />
       </Routes>
     </Suspense>
   );
 }
-
-export default AppRoutes;
