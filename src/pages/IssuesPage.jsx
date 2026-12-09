@@ -344,6 +344,11 @@ function IssuesPage() {
                     border: "none",
                     color: gridTextColor,
                     fontSize: 15,
+                    // Data Grid v7+ paints each header cell; keep them transparent so the
+                    // columnHeaders background below shows through.
+                    '& .MuiDataGrid-columnHeader, & .MuiDataGrid-filler, & .MuiDataGrid-scrollbarFiller': {
+                      backgroundColor: 'transparent',
+                    },
                     '& .MuiDataGrid-columnHeaders': {
                       background: headerBg,
                       color: '#fff',

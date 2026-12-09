@@ -134,6 +134,11 @@ function CompliancePage() {
                     border: "none",
                     color: c.textPrimary,
                     fontSize: 15,
+                    // Data Grid v7+ paints each header cell; keep them transparent so the
+                    // columnHeaders background below shows through.
+                    '& .MuiDataGrid-columnHeader, & .MuiDataGrid-filler, & .MuiDataGrid-scrollbarFiller': {
+                      backgroundColor: 'transparent',
+                    },
                     '& .MuiDataGrid-columnHeaders': {
                       background: c.headerGradient,
                       color: '#fff',

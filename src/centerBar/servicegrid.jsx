@@ -66,6 +66,11 @@ function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
     borderColor: isDarkMode ? "rgba(123, 161, 207, 0.26)" : "rgba(224, 224, 224, 1)",
     color: gridTextColor,
     backgroundColor: isDarkMode ? c.bgSurface : "#ffffff",
+    // Data Grid v7+ paints each header cell; keep them transparent so the
+    // columnHeaders background below shows through.
+    "& .MuiDataGrid-columnHeader, & .MuiDataGrid-filler, & .MuiDataGrid-scrollbarFiller": {
+      backgroundColor: "transparent",
+    },
     "& .MuiDataGrid-columnHeaders": {
       backgroundColor: isDarkMode ? c.bgElevated : c.bgHeaderRow,
       color: isDarkMode ? "#cfe0f5" : "#263447",
@@ -252,9 +257,9 @@ function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
               },
               ...columns.filter(col => col.field !== "service")
             ]}
-            pageSize={5}
+            initialState={{ pagination: { paginationModel: { pageSize: 5 } } }}
             hideFooter // Hides the footer, including "Rows per page:"
-            disableSelectionOnClick
+            disableRowSelectionOnClick
             density="compact"
             sx={gridSx}
           />
