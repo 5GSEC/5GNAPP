@@ -1,6 +1,12 @@
 import React from "react";
 import { DataGrid } from "@mui/x-data-grid";
 import { Box, Typography, Button, Card, CardContent, useTheme } from "@mui/material";
+import AppsIcon from "@mui/icons-material/Apps";
+import ManageAccountsIcon from "@mui/icons-material/ManageAccounts";
+import QueryStatsIcon from "@mui/icons-material/QueryStats";
+import AnalyticsIcon from "@mui/icons-material/Analytics";
+import TroubleshootIcon from "@mui/icons-material/Troubleshoot";
+import InsightsIcon from "@mui/icons-material/Insights";
 
 // StatusIndicator component for visual indicators
 const StatusIndicator = ({ status, isDarkMode }) => {
@@ -190,13 +196,7 @@ function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
         {/* Title with icon before the text */}
         <Typography variant="h6" sx={{ color: titleColor, fontSize: "1.25rem", fontWeight: "bold", marginBottom: 2, display: "flex", alignItems: "center" }}>
           <span style={{ display: "flex", alignItems: "center", marginRight: 8 }}>
-            {
-              (() => {
-                // You can replace with any other icon as needed
-                const AppsIcon = require('@mui/icons-material/Apps').default;
-                return <AppsIcon sx={{ fontSize: 24, color: iconColor, mr: 0.5 }} />;
-              })()
-            }
+            <AppsIcon sx={{ fontSize: 24, color: iconColor, mr: 0.5 }} />
           </span>
           Service Control Panel
         </Typography>
@@ -225,22 +225,22 @@ function ServiceGrid({ services, handleBuild, handleDeploy, handleUndeploy }) {
                   let iconColor = serviceIconColor;
                   switch ((params.value || "").toLowerCase()) {
                     case "e2 manager":
-                      IconComponent = require('@mui/icons-material/ManageAccounts').default;
+                      IconComponent = ManageAccountsIcon;
                       break;
                     case "mobiflow agent":
-                      IconComponent = require('@mui/icons-material/QueryStats').default;
+                      IconComponent = QueryStatsIcon;
                       break;
                     case "mobiflow auditor xapp":
-                      IconComponent = require('@mui/icons-material/Analytics').default;
+                      IconComponent = AnalyticsIcon;
                       break;
                     case "mobiexpert xapp":
-                      IconComponent = require('@mui/icons-material/Troubleshoot').default;
+                      IconComponent = TroubleshootIcon;
                       break;
                     case "mobiwatch xapp":
-                      IconComponent = require('@mui/icons-material/Insights').default;
+                      IconComponent = InsightsIcon;
                       break;
                     default:
-                      IconComponent = require('@mui/icons-material/Apps').default;
+                      IconComponent = AppsIcon;
                   }
                   return (
                     <Box sx={{ display: "flex", alignItems: "center" }}>
