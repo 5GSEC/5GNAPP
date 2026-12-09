@@ -14,7 +14,7 @@
 
 ## 📋 Prerequisites
 
-- Node.js 16+ and npm
+- Node.js 18+ (20 or 22 LTS recommended) and npm
 - Python 3.8+
 - Docker (for xApp deployment)
 - Kubernetes cluster (optional, for production)
@@ -81,13 +81,33 @@ chmod +x start.sh
 ## 🌐 Access the Application
 
 - **Frontend**: [http://localhost:3000](http://localhost:3000)
-- **Backend API**: [http://localhost:5000](http://localhost:5000)
+- **Backend API**: [http://localhost:8080](http://localhost:8080)
+
+## 🧑‍💻 Frontend Development
+
+The frontend is built with [Vite](https://vite.dev/).
+
+```bash
+npm run dev       # start the dev server on http://localhost:3000
+npm run build     # production build into build/
+npm run preview   # serve the production build locally
+npm test          # run unit tests with Vitest
+npm run lint      # check code with ESLint
+npm run format    # format code with Prettier
+```
+
+The project pins Node 22 in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the repo.
+
+To point the frontend at a backend other than `http://localhost:8080`, set
+`VITE_API_BASE_URL` (for example in a `.env.local` file) before building.
 
 ## 📁 Project Structure
 
 ```
 5GNAPP/
 ├── src/                 # React frontend source code
+├── index.html           # Vite HTML entry point
+├── vite.config.js       # Vite / Vitest configuration
 ├── server/              # Python backend server
 │   ├── MobiLLM/        # MobiLLM submodule (AI security)
 │   ├── server.py       # Main server file
