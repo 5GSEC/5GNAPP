@@ -1,25 +1,12 @@
+/**
+ * @deprecated Legacy fetch helpers. New code should use the typed client and
+ * hooks in src/api (e.g. `useNetworkSnapshot`, `useXappAction`). Remaining
+ * callers are moved over feature by feature, then this file is deleted.
+ */
 import { apiUrl } from "../config";
 
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
-export function fetchUserData(setEvent) {
-  fetch(apiUrl("/fetchUserData"), {
-    method: 'GET',
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then(data => {
-      setEvent(data);
-    })
-    .catch(error => {
-      console.error('Error:', error);
-    });
-}
 
 export function fetchSdlData() {
   return fetch(apiUrl("/fetchSdlData"), {
@@ -246,40 +233,6 @@ export function saveRulesText(newText) {
   });
 }
 
-
-
-/**
- * Fetch a simple chat summary.
- * Returns a promise resolving to { base_station_count, ue_count }.
- */
-export function fetchChatSummary() {
-  return fetch(apiUrl("/chat/summary"), {
-    method: "GET",
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      return response.json();
-    });
-}
-
-/** 
- * Interface to chat with the MobiLLM Agent
-*/
-export function mobiLLMChat() {
-  return fetch(apiUrl("/mobillm/chat"), {
-    method: "GET",
-    headers: JSON_HEADERS,
-  })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      return response.json();
-  });
-}
 
 export function getComplianceData() {
   return fetch(apiUrl("/getComplianceData"), {
