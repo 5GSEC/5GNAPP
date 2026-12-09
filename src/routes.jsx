@@ -1,36 +1,49 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Box, CircularProgress } from "@mui/material";
 
-import DashboardPage from "./pages/DashboardPage";
-import IssuesPage from "./pages/IssuesPage";
-import ProfilePage from "./pages/ProfilePage";
-import SettingsPage from "./pages/SettingsPage";
-import CompliancePage from "./pages/CompliancePage";
-import MobieXpertPage from "./pages/MobieXpertPage";
-import MobiLLMPage from "./pages/MobiLLMPage";
 import { XAppsLayout, XAppsIndex, MobiflowAuditorPage } from "./pages/xapps/XAppsLayout";
+
+// Pages are code-split: each one is downloaded the first time it is visited.
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const IssuesPage = lazy(() => import("./pages/IssuesPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const CompliancePage = lazy(() => import("./pages/CompliancePage"));
+const MobieXpertPage = lazy(() => import("./pages/MobieXpertPage"));
+const MobiLLMPage = lazy(() => import("./pages/MobiLLMPage"));
+
+function PageFallback() {
+  return (
+    <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", py: 10 }}>
+      <CircularProgress />
+    </Box>
+  );
+}
 
 function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" replace />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
-      <Route path="/issues" element={<IssuesPage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route path="/compliance" element={<CompliancePage />} />
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/issues" element={<IssuesPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/compliance" element={<CompliancePage />} />
 
-      {/* /xapps parent + nested children */}
-      <Route path="/xapps" element={<XAppsLayout />}>
-        <Route index element={<XAppsIndex />} />
-        <Route path="mobiexpert" element={<MobieXpertPage />} />
-        <Route path="mobiflow-auditor" element={<MobiflowAuditorPage />} />
-        <Route path="mobillm" element={<MobiLLMPage />} />
-        <Route path="*" element={<div style={{ padding: 20 }}>xApp Not Found</div>} />
-      </Route>
+        {/* /xapps parent + nested children */}
+        <Route path="/xapps" element={<XAppsLayout />}>
+          <Route index element={<XAppsIndex />} />
+          <Route path="mobiexpert" element={<MobieXpertPage />} />
+          <Route path="mobiflow-auditor" element={<MobiflowAuditorPage />} />
+          <Route path="mobillm" element={<MobiLLMPage />} />
+          <Route path="*" element={<div style={{ padding: 20 }}>xApp Not Found</div>} />
+        </Route>
 
-      <Route path="/settings" element={<SettingsPage />} />
-      <Route path="*" element={<div style={{ padding: 20 }}>Page Not Found</div>} />
-    </Routes>
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="*" element={<div style={{ padding: 20 }}>Page Not Found</div>} />
+      </Routes>
+    </Suspense>
   );
 }
 

@@ -17,6 +17,9 @@ export default defineConfig({
   build: {
     // Keep CRA's output folder so existing deploy scripts keep working.
     outDir: "build",
+    // Pages are lazy-loaded (see src/routes.jsx). The largest remaining chunk
+    // is MUI X Data Grid itself (~545 kB), which cannot be split further.
+    chunkSizeWarningLimit: 600,
   },
   test: {
     globals: true,
