@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";   // NEW useLocation
-import {
-  FaHome,
-  FaUser,
-  FaCog,
-  FaExclamationCircle,
-  FaCheckCircle,
-  FaCogs,
-  FaChevronDown,   // ▼ icon for expandable menu
-  FaChevronUp,     // ▲ icon for collapsible menu
-  FaUserCircle
-} from "react-icons/fa";
+import HomeIcon from "@mui/icons-material/Home";
+import PersonIcon from "@mui/icons-material/Person";
+import SettingsIcon from "@mui/icons-material/Settings";
+import ErrorIcon from "@mui/icons-material/Error";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import SettingsSuggestIcon from "@mui/icons-material/SettingsSuggest";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";   // ▼ expandable menu
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";   // ▲ collapsible menu
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import logo from "../assets/SE-RAN-icon-3D-wide.png";
 import { darkTokens as t } from "../theme/tokens";
 
@@ -156,7 +154,7 @@ function MenuNavBar() {
             /* apply active style when pathname === "/dashboard" */
             style={{ ...linkBaseStyle, ...(pathname === "/dashboard" ? activeLink : {}) }}
           >
-            <FaHome size={15} /> Dashboard
+            <HomeIcon sx={{ fontSize: 18 }} /> Dashboard
           </Link>
         </li>
 
@@ -166,7 +164,7 @@ function MenuNavBar() {
             to="/issues"
             style={{ ...linkBaseStyle, ...(pathname === "/issues" ? activeLink : {}) }}
           >
-            <FaExclamationCircle size={15} /> Issues
+            <ErrorIcon sx={{ fontSize: 18 }} /> Issues
           </Link>
         </li>
 
@@ -176,7 +174,7 @@ function MenuNavBar() {
             to="/profile"
             style={{ ...linkBaseStyle, ...(pathname === "/profile" ? activeLink : {}) }}
           >
-            <FaUser size={15} /> Profile
+            <PersonIcon sx={{ fontSize: 18 }} /> Profile
           </Link>
         </li>
 
@@ -186,7 +184,7 @@ function MenuNavBar() {
             to="/compliance"
             style={{ ...linkBaseStyle, ...(pathname === "/compliance" ? activeLink : {}) }}
           >
-            <FaCheckCircle size={15} /> Compliance
+            <CheckCircleIcon sx={{ fontSize: 18 }} /> Compliance
           </Link>
         </li>
 
@@ -207,8 +205,8 @@ function MenuNavBar() {
               ...(pathname.startsWith("/xapps") ? activeLink : {})
             }}
           >
-            <FaCogs size={15} /> <span style={{ flex: 1 }}>xApps</span>
-            {xAppsOpen ? <FaChevronUp size={12} /> : <FaChevronDown size={12} />}
+            <SettingsSuggestIcon sx={{ fontSize: 18 }} /> <span style={{ flex: 1 }}>xApps</span>
+            {xAppsOpen ? <ExpandLessIcon sx={{ fontSize: 16 }} /> : <ExpandMoreIcon sx={{ fontSize: 16 }} />}
           </Link>
         </li>
 
@@ -252,7 +250,7 @@ function MenuNavBar() {
             to="/settings"
             style={{ ...linkBaseStyle, ...(pathname === "/settings" ? activeLink : {}) }}
           >
-            <FaCog size={15} /> Settings
+            <SettingsIcon sx={{ fontSize: 18 }} /> Settings
           </Link>
         </li>
         </ul>
@@ -275,7 +273,7 @@ function MenuNavBar() {
             width: "42px",
           }}
         >
-          <FaUserCircle size={30} color="#06172b" />
+          <AccountCircleIcon sx={{ fontSize: 36, color: "#06172b" }} />
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ color: t.textTitle, fontSize: "0.78rem", fontWeight: 750, lineHeight: 1.25 }}>
@@ -285,7 +283,7 @@ function MenuNavBar() {
             Super Admin
           </div>
         </div>
-        <FaChevronDown size={13} color={t.textMuted} />
+        <ExpandMoreIcon sx={{ fontSize: 18, color: t.textMuted }} />
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ import ReactMarkdown from 'react-markdown';
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ErrorIcon from "@mui/icons-material/Error";
 import InfoIcon from "@mui/icons-material/Info";
-import DiffViewer from 'react-diff-viewer';
+import DiffViewer from 'react-diff-viewer-continued';
 import { GenAIContext } from "../contexts/GenAIContext";
 import { parseTimestamp } from "../utils/time";
 import PageHeader from "../components/PageHeader";
