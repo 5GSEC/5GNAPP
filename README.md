@@ -111,12 +111,14 @@ ruff check . && ruff format --check .
 
 Backend settings (environment variables, in addition to those in `set_env.sh`):
 
-| Variable         | Default                            | Purpose                                                                                                                                      |
-| ---------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CORS_ORIGINS`   | any `localhost` / `127.0.0.1` port | Comma-separated origins allowed to call the API from a browser. Set it when the UI is opened from another host, e.g. `http://10.0.0.5:3000`. |
-| `FLASK_DEBUG`    | off                                | `1` enables Flask's debugger. Only for local development: it lets anyone who can reach the port run code on the machine.                     |
-| `HOST` / `PORT`  | `0.0.0.0` / `8080`                 | Address the API listens on.                                                                                                                  |
-| `GOOGLE_API_KEY` | unset                              | Optional. If set, MobiLLM starts with this key; otherwise set the key on the MobiLLM page.                                                   |
+| Variable               | Default                                                           | Purpose                                                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CORS_ORIGINS`         | any `localhost` / `127.0.0.1` port                                | Comma-separated origins allowed to call the API from a browser. Set it when the UI is opened from another host, e.g. `http://10.0.0.5:3000`.                |
+| `FLASK_DEBUG`          | off                                                               | `1` enables Flask's debugger. Only for local development: it lets anyone who can reach the port run code on the machine.                                    |
+| `HOST` / `PORT`        | `0.0.0.0` / `8080`                                                | Address the API listens on.                                                                                                                                 |
+| `GOOGLE_API_KEY`       | unset                                                             | Optional. If set, MobiLLM starts with this key; otherwise set the key on the MobiLLM page.                                                                  |
+| `NAPP_DATA_SOURCE`     | `mobibridge` in simulation, `legacy` when `SIMULATION_MODE=false` | Where network, event, service and xApp data come from. MobiBridge's O-RAN SC adapters are not written yet, so live clusters use the old `sdl_apis.py` code. |
+| `MOBIBRIDGE_AUDIT_LOG` | unset                                                             | Optional JSONL file where MobiBridge records xApp builds, deploys and undeploys.                                                                            |
 
 ## 📁 Project Structure
 

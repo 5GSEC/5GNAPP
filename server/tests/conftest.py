@@ -16,6 +16,9 @@ for var in ("GOOGLE_API_KEY", "MOBILLM_GOOGLE_API_KEY", "CORS_ORIGINS"):
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from mobibridge import Bridge, BridgeConfig  # noqa: E402
+
+import napp_bridge  # noqa: E402
 import server  # noqa: E402
 from MobiLLM.tools import sdl_apis  # noqa: E402
 
@@ -31,6 +34,15 @@ def no_shell(monkeypatch):
 
     monkeypatch.setattr(sdl_apis, "execute_command", fake_execute)
     return calls
+
+
+@pytest.fixture(autouse=True)
+def bridge(tmp_path, monkeypatch):
+    """A fresh simulated MobiBridge per test (xApp state and time series are in memory)."""
+    fresh = Bridge.from_config(BridgeConfig(audit_log=tmp_path / "audit.jsonl"))
+    monkeypatch.setattr(server, "bridge", fresh)
+    monkeypatch.setattr(server, "time_series", napp_bridge.TimeSeries())
+    return fresh
 
 
 @pytest.fixture(autouse=True)

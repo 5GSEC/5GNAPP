@@ -10,3 +10,4 @@ langgraph-supervisor
 faiss-cpu
 sentence-transformers
 numpy
+-e ./MobiBridge
