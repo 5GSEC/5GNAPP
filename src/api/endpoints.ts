@@ -8,6 +8,7 @@ import type {
   ComplianceData,
   EventData,
   LLMConfig,
+  LLMConfigUpdate,
   LLMModelList,
   NetworkData,
   ResumeCommand,
@@ -65,7 +66,7 @@ export const mobiLLMApi = {
       json: command,
     }),
   getConfig: (o?: Opts) => request<LLMConfig>("/llm/config", o),
-  saveConfig: (config: LLMConfig) =>
+  saveConfig: (config: LLMConfigUpdate) =>
     request<{ status: string }>("/llm/config", { method: "POST", json: config }),
   getModels: (o?: Opts) => request<LLMModelList>("/llm/models", o),
 };

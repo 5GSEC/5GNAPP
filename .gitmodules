@@ -2,3 +2,7 @@
 	path = server/MobiLLM
 	url = https://github.com/5GSEC/MobiLLM.git
 	branch = main
+[submodule "server/MobiBridge"]
+	path = server/MobiBridge
+	url = https://github.com/5GSEC/MobiBridge.git
+	branch = main

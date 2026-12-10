@@ -5,7 +5,7 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { complianceApi, mobieXpertApi, mobiLLMApi, networkApi, xappApi } from "./endpoints";
-import type { EventData, LLMConfig, NetworkData, ServiceName, TimeSeriesData } from "./types";
+import type { EventData, LLMConfigUpdate, NetworkData, ServiceName, TimeSeriesData } from "./types";
 
 /** How often live telemetry is refreshed (matches the previous setInterval). */
 export const POLL_INTERVAL_MS = 10_000;
@@ -121,12 +121,14 @@ export function useLLMConfig() {
 export function useSaveLLMConfig() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (config: LLMConfig) => mobiLLMApi.saveConfig(config),
-    onSuccess: (_data, config) => {
-      queryClient.setQueryData(queryKeys.llmConfig, config);
-      // A new API key can change which models are available.
-      return queryClient.invalidateQueries({ queryKey: queryKeys.llmModels });
-    },
+    mutationFn: (config: LLMConfigUpdate) => mobiLLMApi.saveConfig(config),
+    // Refetch the config (the server derives the key hint) and the models,
+    // since a new API key can change which models are available.
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: queryKeys.llmConfig }),
+        queryClient.invalidateQueries({ queryKey: queryKeys.llmModels }),
+      ]),
   });
 }
 

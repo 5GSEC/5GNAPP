@@ -1,0 +1,18 @@
+# Tooling config for the backend. Runtime dependencies stay in requirements.txt.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+# Third-party (pydantic, faiss) deprecation noise on import.
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+# MobiLLM and MobiBridge are separate repositories (git submodules); xApp/ holds cloned xApps.
+# mobiflow_v2.py is an unused reference copy of the MobiFlow model (it uses
+# package-relative imports and cannot be imported here); see backend step 2.
+extend-exclude = ["MobiLLM", "MobiBridge", "xApp", "charts", "mobiflow_v2.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

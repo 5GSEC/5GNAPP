@@ -17,17 +17,19 @@ import PageHeader from "../../layout/PageHeader";
 /**
  * API key and model for the MobiLLM agent. Models are listed by the backend
  * using the saved key, so the first setup is: enter key → Save → pick model → Save.
+ * The backend never returns the saved key; leaving the field blank keeps it.
  */
 export default function MobiLLMPage() {
   const c = useTheme().custom;
   const config = useLLMConfig();
   const saveConfig = useSaveLLMConfig();
-  const models = useLLMModels(Boolean(config.data?.api_key));
-  // Edits stay null until the user types, so the saved config shows through.
-  const [apiKeyDraft, setApiKeyDraft] = useState<string | null>(null);
+  const keySaved = Boolean(config.data?.api_key_set);
+  const models = useLLMModels(keySaved);
+  const [apiKeyDraft, setApiKeyDraft] = useState("");
+  // The model edit stays null until the user picks one, so the saved model shows through.
   const [modelDraft, setModelDraft] = useState<string | null>(null);
-  const apiKey = apiKeyDraft ?? config.data?.api_key ?? "";
   const model = modelDraft ?? config.data?.model ?? "";
+  const keyHint = config.data?.api_key_hint;
 
   const modelList = models.data?.models ?? [];
   // Keep the saved model selectable even if the list doesn't include it.
@@ -35,15 +37,13 @@ export default function MobiLLMPage() {
     model && modelList.length > 0 && !modelList.includes(model) ? [model, ...modelList] : modelList;
 
   const handleSave = () => {
-    saveConfig.mutate(
-      { api_key: apiKey, model },
-      {
-        onSuccess: () => {
-          setApiKeyDraft(null);
-          setModelDraft(null);
-        },
+    const apiKey = apiKeyDraft.trim();
+    saveConfig.mutate(apiKey ? { api_key: apiKey, model } : { model }, {
+      onSuccess: () => {
+        setApiKeyDraft("");
+        setModelDraft(null);
       },
-    );
+    });
   };
 
   const outlineSx = {
@@ -68,9 +68,12 @@ export default function MobiLLMPage() {
           id="api-key"
           type="password"
           label="API Key"
-          value={apiKey}
+          value={apiKeyDraft}
           onChange={(e) => setApiKeyDraft(e.target.value)}
-          placeholder="Enter your API key"
+          placeholder={keySaved ? "Leave blank to keep the saved key" : "Enter your API key"}
+          helperText={
+            keySaved ? `A key is saved${keyHint ? ` (ending ${keyHint})` : ""}` : undefined
+          }
           fullWidth
           sx={{ ...outlineSx, mb: 2 }}
           slotProps={{ inputLabel: { sx: labelSx } }}
