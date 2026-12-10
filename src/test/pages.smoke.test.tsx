@@ -64,7 +64,7 @@ const BACKEND: Record<string, unknown> = {
       ["TLS", "Pass"],
     ],
   },
-  "/llm/config": { api_key: null, model: null },
+  "/llm/config": { api_key_set: false, api_key_hint: null, model: null },
   "/api/mobieexpert/rules": "rule A",
 };
 

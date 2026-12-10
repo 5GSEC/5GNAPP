@@ -77,7 +77,6 @@ chmod +x start.sh
 ./start.sh
 ```
 
-
 ## 🌐 Access the Application
 
 - **Frontend**: [http://localhost:3000](http://localhost:3000)
@@ -101,6 +100,24 @@ The project pins Node 22 in `.nvmrc`; with [nvm](https://github.com/nvm-sh/nvm),
 To point the frontend at a backend other than `http://localhost:8080`, set
 `VITE_API_BASE_URL` (for example in a `.env.local` file) before building.
 
+## 🐍 Backend Development
+
+```bash
+cd server
+pip install -r requirements-dev.txt
+python3 -m pytest           # API tests; run in simulation mode, no cluster or LLM key needed
+ruff check . && ruff format --check .
+```
+
+Backend settings (environment variables, in addition to those in `set_env.sh`):
+
+| Variable         | Default                            | Purpose                                                                                                                                      |
+| ---------------- | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CORS_ORIGINS`   | any `localhost` / `127.0.0.1` port | Comma-separated origins allowed to call the API from a browser. Set it when the UI is opened from another host, e.g. `http://10.0.0.5:3000`. |
+| `FLASK_DEBUG`    | off                                | `1` enables Flask's debugger. Only for local development: it lets anyone who can reach the port run code on the machine.                     |
+| `HOST` / `PORT`  | `0.0.0.0` / `8080`                 | Address the API listens on.                                                                                                                  |
+| `GOOGLE_API_KEY` | unset                              | Optional. If set, MobiLLM starts with this key; otherwise set the key on the MobiLLM page.                                                   |
+
 ## 📁 Project Structure
 
 ```
@@ -117,4 +134,3 @@ To point the frontend at a backend other than `http://localhost:8080`, set
 ├── start.sh           # Startup script
 └── README.md          # This file
 ```
-

@@ -149,8 +149,17 @@ export interface ResumeCommand {
 
 /** GET/POST /llm/config */
 export interface LLMConfig {
-  api_key: string | null;
+  /** The key itself is never sent back; only whether one is saved. */
+  api_key_set: boolean;
+  /** Last characters of the saved key, e.g. "…a1b2". */
+  api_key_hint: string | null;
   model: string | null;
+}
+
+/** POST /llm/config. Omit api_key (or send "") to keep the saved key. */
+export interface LLMConfigUpdate {
+  api_key?: string;
+  model: string;
 }
 
 /** GET /llm/models */
