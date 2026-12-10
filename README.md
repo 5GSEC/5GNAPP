@@ -31,7 +31,7 @@ cd 5GNAPP
 ### 2. Initialize MobiLLM Submodule
 
 ```bash
-# Initialize and update the MobiLLM submodule
+# Initialize and update the MobiLLM and MobiBridge submodules
 git submodule update --init --recursive
 
 # Verify MobiLLM is properly linked
@@ -127,6 +127,7 @@ Backend settings (environment variables, in addition to those in `set_env.sh`):
 ├── vite.config.js       # Vite / Vitest configuration
 ├── server/              # Python backend server
 │   ├── MobiLLM/        # MobiLLM submodule (AI security)
+│   ├── MobiBridge/     # MobiBridge submodule (bridge to the RIC, RAN and threat knowledge)
 │   ├── server.py       # Main server file
 │   └── requirements.txt # Python dependencies
 ├── xApp/               # xApp deployment directory

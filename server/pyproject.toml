@@ -9,10 +9,10 @@ filterwarnings = ["ignore::DeprecationWarning"]
 [tool.ruff]
 target-version = "py310"
 line-length = 100
-# MobiLLM is a separate repository (git submodule); xApp/ holds cloned xApps.
+# MobiLLM and MobiBridge are separate repositories (git submodules); xApp/ holds cloned xApps.
 # mobiflow_v2.py is an unused reference copy of the MobiFlow model (it uses
 # package-relative imports and cannot be imported here); see backend step 2.
-extend-exclude = ["MobiLLM", "xApp", "charts", "mobiflow_v2.py"]
+extend-exclude = ["MobiLLM", "MobiBridge", "xApp", "charts", "mobiflow_v2.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
