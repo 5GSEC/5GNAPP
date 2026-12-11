@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+import napp_bridge
 import server
 from MobiLLM.tools import sdl_apis
 
@@ -22,8 +23,12 @@ def legacy(data):
     return trim(json.loads(json.dumps(data)))  # json round trip: int keys -> strings
 
 
-def test_simulation_uses_mobibridge():
-    assert server.DATA_SOURCE == "mobibridge"
+def test_simulation_uses_mobibridge_everywhere():
+    assert server.data_sources() == {
+        "telemetry": "mobibridge",
+        "services": "mobibridge",
+        "xapp_actions": "mobibridge",
+    }
 
 
 def test_network_matches_the_old_api(client):
@@ -110,3 +115,115 @@ def test_adapter_errors_become_500(client, bridge, monkeypatch):
     res = client.post("/deployXapp", json={"xapp_name": "MobieXpert"})
     assert res.status_code == 500
     assert res.get_json()["error"] == "not yet"
+
+
+def test_services_show_the_kubernetes_status_text():
+    from mobibridge.models import ServiceStatus, XAppState
+
+    crashing = ServiceStatus(
+        name="MobieXpert xApp",
+        state=XAppState.FAILED,
+        reason="CrashLoopBackOff",
+        pod="ricxapp-mobiexpert-xapp-1",
+        ready="0/1",
+        restarts=12,
+        age="5m",
+    )
+    unknown_reason = ServiceStatus(name="MobiWatch xApp", state=XAppState.PENDING)
+    assert napp_bridge.services_json([crashing, unknown_reason]) == {
+        "MobieXpert xApp": "ricxapp-mobiexpert-xapp-1;0/1;CrashLoopBackOff;12;5m",
+        "MobiWatch xApp": ";;ContainerCreating;;",
+    }
+
+
+# ------------------------------------------------- live cluster (SIMULATION_MODE=false)
+
+
+class LiveXApps:
+    """Stands in for MobiBridge's OSC xApp adapter (pod status from Kubernetes)."""
+
+    def __init__(self, error=None):
+        self.error = error
+
+    def catalog(self):
+        from mobibridge.models import DEFAULT_XAPPS
+
+        return list(DEFAULT_XAPPS)
+
+    def services(self):
+        from mobibridge.models import ServiceStatus, XAppState
+
+        if self.error:
+            raise self.error
+        return [
+            ServiceStatus(
+                name="E2 Manager",
+                state=XAppState.RUNNING,
+                reason="Running",
+                pod="deployment-ricplt-e2mgr-1",
+                ready="1/1",
+                restarts=3,
+                age="31d",
+            ),
+            ServiceStatus(name="MobieXpert xApp", state=XAppState.NOT_DEPLOYED),
+        ]
+
+
+def never_called(*args, **kwargs):
+    raise AssertionError("migrated features must not call sdl_apis")
+
+
+@pytest.fixture
+def live(monkeypatch, bridge):
+    """A live-cluster profile: OSC adapters for telemetry and xApps."""
+    from mobibridge import BridgeConfig
+
+    monkeypatch.setattr(server, "bridge_config", BridgeConfig(telemetry="osc", xapps="osc"))
+    monkeypatch.setattr(bridge, "xapps", LiveXApps())
+    monkeypatch.setattr(sdl_apis, "fetch_sdl_data_osc", lambda: {"from": "legacy"})
+    monkeypatch.setattr(sdl_apis, "fetch_service_status_osc", never_called)
+    monkeypatch.setattr(
+        sdl_apis, "deploy_xapp_osc", lambda name: ({"message": f"legacy deployed {name}"}, 200)
+    )
+    return bridge
+
+
+def test_live_status_comes_from_mobibridge(client, live):
+    assert server.data_sources() == {
+        "telemetry": "legacy",
+        "services": "mobibridge",
+        "xapp_actions": "legacy",
+    }
+    assert client.get("/fetchServiceStatus").get_json() == {
+        "E2 Manager": "deployment-ricplt-e2mgr-1;1/1;Running;3;31d",
+        "MobieXpert xApp": "",
+    }
+
+
+def test_live_sdl_data_and_deploys_stay_on_legacy(client, live):
+    assert client.get("/fetchSdlData").get_json() == {"from": "legacy"}
+    res = client.post("/deployXapp", json={"xapp_name": "MobieXpert"})
+    assert res.get_json() == {"message": "legacy deployed MobieXpert"}
+
+
+def test_live_status_error_is_reported(client, live, monkeypatch):
+    from mobibridge.adapters.osc import KubeError
+
+    monkeypatch.setattr(live, "xapps", LiveXApps(KubeError("no readable kubeconfig")))
+    res = client.get("/fetchServiceStatus")
+    assert res.status_code == 502
+    assert res.get_json() == {"error": "no readable kubeconfig"}
+
+
+@pytest.mark.parametrize(
+    "source,unmigrated",
+    [("auto", "legacy"), ("mobibridge", "mobibridge"), ("legacy", "legacy")],
+)
+def test_service_status_always_uses_mobibridge(client, live, monkeypatch, source, unmigrated):
+    monkeypatch.setattr(server, "DATA_SOURCE", source)
+    assert server.data_sources() == {
+        "services": "mobibridge",
+        "telemetry": unmigrated,
+        "xapp_actions": unmigrated,
+    }
+    assert client.get("/fetchServiceStatus").status_code == 200

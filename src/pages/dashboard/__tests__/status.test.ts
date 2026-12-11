@@ -16,12 +16,27 @@ describe("toServiceRows", () => {
     expect(toServiceRows(undefined)).toEqual([]);
   });
 
+  it("shows Docker container states and leaves out an unknown age", () => {
+    expect(
+      toServiceRows({
+        "MobiFlow Agent": "mobiflow-agent;0/1;Exited (137);0;5m",
+        Other: ";;Unreachable;;",
+      }),
+    ).toEqual([
+      { id: 0, service: "MobiFlow Agent", status: "Exited (137) (5m)" },
+      { id: 1, service: "Other", status: "Unreachable" },
+    ]);
+  });
+
   it("classifies pod states", () => {
     expect(serviceState("Running (1d)")).toBe("running");
     expect(serviceState("ContainerCreating (2s)")).toBe("pending");
     expect(serviceState("Terminating (5s)")).toBe("pending");
     expect(serviceState("Inactive")).toBe("inactive");
     expect(serviceState("CrashLoopBackOff (1m)")).toBe("unknown");
+    expect(serviceState("Exited (137) (5m)")).toBe("inactive");
+    expect(serviceState("Starting (3s)")).toBe("pending");
+    expect(serviceState("Unreachable")).toBe("unknown");
   });
 });
 

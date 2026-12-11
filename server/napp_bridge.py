@@ -108,7 +108,8 @@ def services_json(services: list[ServiceStatus]) -> dict[str, str]:
             out[s.name] = ""
             continue
         restarts = "" if s.restarts is None else str(s.restarts)
-        fields = [s.pod or "", s.ready or "", STATE_TEXT[s.state], restarts, s.age or ""]
+        status = s.reason or STATE_TEXT[s.state]  # e.g. "CrashLoopBackOff", as kubectl shows
+        fields = [s.pod or "", s.ready or "", status, restarts, s.age or ""]
         out[s.name] = ";".join(fields)
     return out
 

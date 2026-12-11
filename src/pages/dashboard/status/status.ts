@@ -10,13 +10,16 @@ export interface ServiceRow {
   status: string;
 }
 
-/** Status strings look like "name;ready;status;restarts;age", or "" when not running. */
+/**
+ * Status strings look like "name;ready;status;restarts;age", or "" when not running.
+ * The age is left out when unknown, e.g. "Unreachable" when Docker cannot be reached.
+ */
 export function toServiceRows(services: ServiceStatus | undefined): ServiceRow[] {
   return Object.entries(services ?? {}).map(([service, raw], id) => {
     const parts = (raw || "").split(";");
     const status = parts[2] || "Inactive";
     const age = parts[4] || "";
-    return { id, service, status: status === "Inactive" ? status : `${status} (${age})` };
+    return { id, service, status: status === "Inactive" || !age ? status : `${status} (${age})` };
   });
 }
 
@@ -24,8 +27,10 @@ export type ServiceState = "running" | "pending" | "inactive" | "unknown";
 
 export function serviceState(status: string): ServiceState {
   if (status.startsWith("Running")) return "running";
-  if (status.startsWith("ContainerCreating") || status.startsWith("Terminating")) return "pending";
-  if (status.startsWith("Inactive")) return "inactive";
+  const pending = ["ContainerCreating", "Terminating", "Pending", "Starting", "Created"];
+  if (pending.some((p) => status.startsWith(p))) return "pending";
+  // "Exited (0)": a stopped Docker container, e.g. the MobiFlow Agent.
+  if (status.startsWith("Inactive") || status.startsWith("Exited")) return "inactive";
   return "unknown";
 }
 
